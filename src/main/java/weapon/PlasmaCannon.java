@@ -1,0 +1,84 @@
+package weapon;
+
+public class PlasmaCannon implements Weapon {
+  private int baseDamage;
+  private int currentAmmo;
+  private int maxAmmo;
+  private int rateOfFire;
+
+  public PlasmaCannon() {
+    this.baseDamage = 50;
+    this.maxAmmo = 4;
+    this.currentAmmo = maxAmmo;
+    this.rateOfFire = 1;
+  }
+
+  @Override
+  public int fire(int distance) throws WeaponException {
+    if (distance < 0) {
+      throw new WeaponException("Weapon distance can't be negative");
+    }
+    if (distance > getMaxRange()) {
+      currentAmmo--;
+
+      return 0;
+    }
+    if (currentAmmo > 0 && distance <= getMaxRange()) {
+      currentAmmo--;
+      int damage = baseDamage * (getCurrentAmmo() / getMaxAmmo());
+      return Math.max(damage, 0);
+    }
+
+    return 0;
+  }
+
+  @Override
+  public int getBaseDamage() {
+    return baseDamage;
+  }
+
+  @Override
+  public int getCurrentAmmo() {
+    return currentAmmo;
+  }
+
+  @Override
+  public int getMaxAmmo() {
+    return maxAmmo;
+  }
+
+  @Override
+  public int getMaxRange() {
+    return 40;
+  }
+
+  @Override
+  public int getNumAttachments() {
+    return 0;
+  }
+
+  @Override
+  public int getRateOfFire() {
+    return rateOfFire;
+  }
+
+  @Override
+  public int getShotsLeft() {
+    return currentAmmo;
+  }
+
+  @Override
+  public void Reload() {
+    currentAmmo = maxAmmo;
+  }
+
+  @Override
+  public String toString() {
+    return "The PlasmaCannon base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
+  }
+
+  @Override
+  public void updateTime(int time) {
+
+  }
+}
