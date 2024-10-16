@@ -24,8 +24,10 @@ public class PlasmaCannon implements Weapon {
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
+
+      double ammo = (double) currentAmmo / maxAmmo;
+      int damage = (int) (baseDamage * ammo);
       currentAmmo--;
-      int damage = baseDamage * (getCurrentAmmo() / getMaxAmmo());
       return Math.max(damage, 0);
     }
 

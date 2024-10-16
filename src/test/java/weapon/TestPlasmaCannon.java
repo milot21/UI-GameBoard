@@ -2,11 +2,30 @@ package weapon;
 
 import org.junit.Test;
 
+import static org.junit.Assert.assertEquals;
+
 public class TestPlasmaCannon {
 
   @Test
-  public void testPlasmaCannon() {
+  public void testPlasmaCannonFire() throws WeaponException {
     PlasmaCannon plasma = new PlasmaCannon();
+    assertEquals(4,plasma.getMaxAmmo());
+    assertEquals(4, plasma.getCurrentAmmo());
+    assertEquals(1, plasma.getRateOfFire());
+    assertEquals(50, plasma.getBaseDamage());
+    assertEquals(50, plasma.fire(1));
 
   }
+
+  @Test
+  public void testPlasmaCannonFire2() throws WeaponException {
+    PlasmaCannon plasma = new PlasmaCannon();
+    assertEquals(50, plasma.fire(10));
+    assertEquals(3,plasma.getCurrentAmmo());
+    assertEquals(37, plasma.fire(30));
+    plasma.Reload();
+    assertEquals(4, plasma.getCurrentAmmo());
+
+  }
+
 }
