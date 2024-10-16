@@ -2,7 +2,7 @@ package weapon;
 
 import org.junit.Test;
 
-public class PlasmaCannon {
+public class TestPlasmaCannon {
 
   @Test
   public void testPlasmaCannon() {
