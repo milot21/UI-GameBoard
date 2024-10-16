@@ -25,8 +25,8 @@ public class ChainGun implements Weapon {
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
       currentAmmo--;
-
-      int damage = baseDamage * (distance / getMaxRange());
+      double damagefloat = (double) distance / getMaxRange();
+      int damage = (int) (baseDamage * damagefloat);
       return Math.max(damage, 0);
     }
 
