@@ -1,10 +1,21 @@
 package weapon;
 
+import exceptions.RecoveryRateException;
+
+/**
+ * @author Milot Kajtazi
+ * @implements Weapon
+ */
 public class ChainGun implements Weapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
   private int rateOfFire;
+
+  /**
+   * no parameters
+   * constructor
+   */
 
   public ChainGun() {
     this.baseDamage = 50;
@@ -18,7 +29,7 @@ public class ChainGun implements Weapon {
     if (distance < 0) {
       throw new WeaponException("Weapon distance can't be negative.");
     }
-    if (distance > getMaxRange()){
+    if (distance > getMaxRange()) {
       currentAmmo--;
 
       return 0;
@@ -69,7 +80,7 @@ public class ChainGun implements Weapon {
   }
 
   @Override
-  public void Reload() {
+  public void reload() {
     currentAmmo = maxAmmo;
   }
 

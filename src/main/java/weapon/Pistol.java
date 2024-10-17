@@ -1,11 +1,19 @@
 package weapon;
 
+
+/**
+ * @author milot
+ */
+
 public class Pistol implements Weapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
   private int rateOfFire;
 
+  /**
+   * pistol constructor
+   */
   public Pistol() {
     this.baseDamage = 10;
     this.maxAmmo = 10;
@@ -26,7 +34,9 @@ public class Pistol implements Weapon {
     if (currentAmmo > 0 && distance <= getMaxRange()) {
       currentAmmo--;
 
-      int damage = baseDamage * ((getMaxRange() - distance + 10) / getMaxRange());
+
+      double damagefloat = (double) ((getMaxRange() - distance) + 10) / getMaxRange();
+      int damage = (int) (baseDamage * damagefloat);
       return Math.max(damage, 0);
     }
     return 0;
@@ -68,7 +78,7 @@ public class Pistol implements Weapon {
   }
 
   @Override
-  public void Reload() {
+  public void reload() {
     currentAmmo = maxAmmo;
 
   }

@@ -3,7 +3,10 @@ package weapon;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
-
+/**
+ * @author Milot Kajtazi
+ */
+*
 public class TestPlasmaCannon {
 
   @Test
@@ -23,7 +26,7 @@ public class TestPlasmaCannon {
     assertEquals(50, plasma.fire(10));
     assertEquals(3,plasma.getCurrentAmmo());
     assertEquals(37, plasma.fire(30));
-    plasma.Reload();
+    plasma.reload();
     assertEquals(4, plasma.getCurrentAmmo());
 
   }

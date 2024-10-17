@@ -1,10 +1,15 @@
 package weapon;
 
+import exceptions.RecoveryRateException;
+
 public class PlasmaCannon implements Weapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
   private int rateOfFire;
+  /**
+   * @author Milot Kajtazi
+   */
 
   public PlasmaCannon() {
     this.baseDamage = 50;
@@ -12,6 +17,9 @@ public class PlasmaCannon implements Weapon {
     this.currentAmmo = maxAmmo;
     this.rateOfFire = 1;
   }
+  /**
+   * plasma cannon constructor, no param
+   */
 
   @Override
   public int fire(int distance) throws WeaponException {
@@ -70,7 +78,7 @@ public class PlasmaCannon implements Weapon {
   }
 
   @Override
-  public void Reload() {
+  public void reload() {
     currentAmmo = maxAmmo;
   }
 

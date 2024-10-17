@@ -1,5 +1,11 @@
 package weapon;
 
-public class WeaponException extends Exception{
-  public WeaponException(String message) { super(message); }
+/**
+ * @author milot
+ * */
+
+public class WeaponException extends Exception {
+  public WeaponException(String message) {
+    super(message);
+  }
 }
