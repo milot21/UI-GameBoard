@@ -8,23 +8,23 @@ import gameplay.TimerObserver;
 
 public interface Weapon extends TimerObserver {
 
-  public int fire(int distance) throws WeaponException;
+  int fire(int distance) throws WeaponException;
 
-  public int getBaseDamage();
+  int getBaseDamage();
 
-  public int getCurrentAmmo();
+  int getCurrentAmmo();
 
-  public int getMaxAmmo();
+  int getMaxAmmo();
 
-  public int getMaxRange();
+  int getMaxRange();
 
-  public int getNumAttachments();
+  int getNumAttachments();
 
-  public int getRateOfFire();
+  int getRateOfFire();
 
-  public int getShotsLeft();
+  int getShotsLeft();
 
-  public void reload();
+  void reload();
 
-  public String toString();
+  String toString();
 }

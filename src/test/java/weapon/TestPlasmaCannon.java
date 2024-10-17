@@ -6,7 +6,6 @@ import static org.junit.Assert.assertEquals;
 /**
  * @author Milot Kajtazi
  */
-*
 public class TestPlasmaCannon {
 
   @Test
