@@ -5,7 +5,7 @@ package weapon;
  * @author milot
  */
 
-public class Pistol implements Weapon {
+public class Pistol extends GenericWeapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
@@ -34,7 +34,6 @@ public class Pistol implements Weapon {
     if (currentAmmo > 0 && distance <= getMaxRange()) {
       currentAmmo--;
 
-
       double damagefloat = (double) ((getMaxRange() - distance) + 10) / getMaxRange();
       int damage = (int) (baseDamage * damagefloat);
       return Math.max(damage, 0);
@@ -53,9 +52,7 @@ public class Pistol implements Weapon {
   }
 
   @Override
-  public int getMaxAmmo() {
-    return maxAmmo;
-  }
+  public int getMaxAmmo() { return maxAmmo; }
 
   @Override
   public int getMaxRange() {
@@ -86,10 +83,5 @@ public class Pistol implements Weapon {
   @Override
   public String toString() {
     return "The Pistol base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
-  }
-
-  @Override
-  public void updateTime(int time) {
-
   }
 }
