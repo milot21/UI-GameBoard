@@ -6,7 +6,7 @@ import exceptions.RecoveryRateException;
  * @author Milot Kajtazi
  * @implements Weapon
  */
-public class ChainGun implements Weapon {
+public class ChainGun extends GenericWeapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
@@ -22,6 +22,7 @@ public class ChainGun implements Weapon {
     this.maxAmmo = 4;
     this.currentAmmo = maxAmmo;
     this.rateOfFire = 1;
+    shotsLeft = rateOfFire;
   }
 
   @Override
@@ -29,18 +30,21 @@ public class ChainGun implements Weapon {
     if (distance < 0) {
       throw new WeaponException("Weapon distance can't be negative.");
     }
+    if (shotsLeft <= 0) {
+      return 0;
+    }
     if (distance > getMaxRange()) {
       currentAmmo--;
-
+      shotsLeft--;
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
-      currentAmmo--;
       double damagefloat = (double) distance / getMaxRange();
       int damage = (int) (baseDamage * damagefloat);
+      currentAmmo--;
+      shotsLeft--;
       return Math.max(damage, 0);
     }
-
     return 0;
   }
 
@@ -76,7 +80,7 @@ public class ChainGun implements Weapon {
 
   @Override
   public int getShotsLeft() {
-    return currentAmmo;
+    return shotsLeft;
   }
 
   @Override
@@ -90,7 +94,5 @@ public class ChainGun implements Weapon {
   }
 
   @Override
-  public void updateTime(int time) {
-
-  }
+  public void updateTime(int time) {}
 }

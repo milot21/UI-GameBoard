@@ -30,4 +30,10 @@ public class TestPlasmaCannon {
 
   }
 
+  @Test
+  public void testShotsLeft() throws WeaponException{
+    PlasmaCannon pc = new PlasmaCannon();
+    assertEquals(pc.getRateOfFire(), pc.getShotsLeft());
+  }
+
 }

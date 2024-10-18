@@ -25,4 +25,9 @@ public class TestChainGun {
     assertEquals(0, cg.fire(80));
     assertEquals(3, cg.getCurrentAmmo());
   }
+  @Test
+  public void testShotsLeft() throws WeaponException {
+    ChainGun cg = new ChainGun();
+    assertEquals(cg.getRateOfFire(), cg.getShotsLeft());
+  }
 }

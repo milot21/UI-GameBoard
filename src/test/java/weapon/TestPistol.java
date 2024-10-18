@@ -1,7 +1,10 @@
 package weapon;
 
+import gameplay.SimpleTimer;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+
 public class TestPistol {
 
   @Test
@@ -26,9 +29,26 @@ public class TestPistol {
   @Test
   public void testFireDistanceThree() throws WeaponException {
     Pistol pistol = new Pistol();
-
     assertEquals(4, pistol.fire(40));
+  }
 
+  @Test
+  public void testShotsLeft() throws WeaponException {
+    Pistol p = new Pistol();
+    SimpleTimer timer = new SimpleTimer(1000);
+    timer.addTimeObserver(p);
+    assertEquals(p.getRateOfFire(), p.getShotsLeft());//check if shotsleft= rateoffire
+
+    for (int i = 0; i < p.getRateOfFire(); i++) {
+      assertNotEquals(0, p.fire(20));//firing within range deals damage
+      assertEquals(p.getRateOfFire() - (i + 1), p.getShotsLeft());//check if shots are decrementing
+    }
+    assertEquals(0, p.fire(20));
+
+    timer.run();
+
+    assertEquals(p.getRateOfFire(), p.getShotsLeft());  // Reset to max shots
+    assertNotEquals(0, p.fire(20));
   }
 
 

@@ -19,6 +19,7 @@ public class Pistol extends GenericWeapon {
     this.maxAmmo = 10;
     this.currentAmmo = maxAmmo;
     this.rateOfFire = 2;
+    this.shotsLeft = rateOfFire;
   }
 
   @Override
@@ -26,16 +27,19 @@ public class Pistol extends GenericWeapon {
     if (distance < 0) {
       throw new WeaponException("Distance can't be negative.");
     }
+    if (shotsLeft <= 0) {
+      return 0;
+    }
     if (distance > getMaxRange()) {
       currentAmmo--;
-
+      shotsLeft--;
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
-      currentAmmo--;
-
       double damagefloat = (double) ((getMaxRange() - distance) + 10) / getMaxRange();
       int damage = (int) (baseDamage * damagefloat);
+      currentAmmo--;
+      shotsLeft--;
       return Math.max(damage, 0);
     }
     return 0;
@@ -52,7 +56,9 @@ public class Pistol extends GenericWeapon {
   }
 
   @Override
-  public int getMaxAmmo() { return maxAmmo; }
+  public int getMaxAmmo() {
+    return maxAmmo;
+  }
 
   @Override
   public int getMaxRange() {
@@ -71,7 +77,7 @@ public class Pistol extends GenericWeapon {
 
   @Override
   public int getShotsLeft() {
-    return currentAmmo;
+    return shotsLeft;
   }
 
   @Override
@@ -83,5 +89,10 @@ public class Pistol extends GenericWeapon {
   @Override
   public String toString() {
     return "The Pistol base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
+  }
+
+  @Override
+  public void updateTime(int time) {
+
   }
 }

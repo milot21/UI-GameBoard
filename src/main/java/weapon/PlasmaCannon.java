@@ -2,7 +2,7 @@ package weapon;
 
 import exceptions.RecoveryRateException;
 
-public class PlasmaCannon implements Weapon {
+public class PlasmaCannon extends GenericWeapon {
   private int baseDamage;
   private int currentAmmo;
   private int maxAmmo;
@@ -16,6 +16,7 @@ public class PlasmaCannon implements Weapon {
     this.maxAmmo = 4;
     this.currentAmmo = maxAmmo;
     this.rateOfFire = 1;
+    this.shotsLeft = rateOfFire;
   }
   /**
    * plasma cannon constructor, no param
@@ -26,9 +27,12 @@ public class PlasmaCannon implements Weapon {
     if (distance < 0) {
       throw new WeaponException("Weapon distance can't be negative");
     }
+    if (shotsLeft <= 0) {
+      return 0;
+    }
     if (distance > getMaxRange()) {
       currentAmmo--;
-
+      shotsLeft--;
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
@@ -36,6 +40,7 @@ public class PlasmaCannon implements Weapon {
       double ammo = (double) currentAmmo / maxAmmo;
       int damage = (int) (baseDamage * ammo);
       currentAmmo--;
+      shotsLeft--;
       return Math.max(damage, 0);
     }
 
@@ -74,7 +79,7 @@ public class PlasmaCannon implements Weapon {
 
   @Override
   public int getShotsLeft() {
-    return currentAmmo;
+    return shotsLeft;
   }
 
   @Override
@@ -88,7 +93,5 @@ public class PlasmaCannon implements Weapon {
   }
 
   @Override
-  public void updateTime(int time) {
-
-  }
+  public void updateTime(int time) {}
 }
