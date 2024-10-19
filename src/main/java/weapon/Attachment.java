@@ -1,5 +1,7 @@
 package weapon;
 
+import exceptions.WeaponException;
+
 /**
  * @author Abby
  */

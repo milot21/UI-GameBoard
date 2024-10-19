@@ -1,4 +1,4 @@
-package weapon;
+package exceptions;
 
 /**
  * @author milot

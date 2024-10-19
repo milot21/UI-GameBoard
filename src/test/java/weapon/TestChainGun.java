@@ -1,5 +1,6 @@
 package weapon;
 
+import exceptions.WeaponException;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;

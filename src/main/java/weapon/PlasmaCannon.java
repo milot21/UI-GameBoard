@@ -1,6 +1,6 @@
 package weapon;
 
-import exceptions.RecoveryRateException;
+import exceptions.WeaponException;
 
 public class PlasmaCannon extends GenericWeapon {
   private int baseDamage;

@@ -1,5 +1,7 @@
 package weapon;
 
+import exceptions.WeaponException;
+
 public abstract class MockWeapon extends GenericWeapon {
 
   public MockWeapon() {

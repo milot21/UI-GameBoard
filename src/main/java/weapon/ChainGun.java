@@ -1,6 +1,6 @@
 package weapon;
 
-import exceptions.RecoveryRateException;
+import exceptions.WeaponException;
 
 /**
  * @author Milot Kajtazi

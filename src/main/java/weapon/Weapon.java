@@ -1,5 +1,6 @@
 package weapon;
 
+import exceptions.WeaponException;
 import gameplay.TimerObserver;
 
 /**

@@ -1,6 +1,8 @@
 package weapon;
 
 
+import exceptions.WeaponException;
+
 /**
  * @author milot
  */
