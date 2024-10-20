@@ -3,6 +3,7 @@ package weapon;
 import exceptions.WeaponException;
 import gameplay.SimpleTimer;
 import org.junit.Test;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
@@ -36,7 +37,7 @@ public class TestPistol {
   @Test
   public void testShotsLeft() throws WeaponException {
     Pistol p = new Pistol();
-    SimpleTimer timer = new SimpleTimer(1000);
+    SimpleTimer timer = new SimpleTimer(100);
     timer.addTimeObserver(p);
     assertEquals(p.getRateOfFire(), p.getShotsLeft());//check if shotsleft= rateoffire
 

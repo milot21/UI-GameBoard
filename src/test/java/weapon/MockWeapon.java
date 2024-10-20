@@ -8,6 +8,9 @@ import exceptions.WeaponException;
 
 public class MockWeapon extends GenericWeapon {
 
+  /**
+   * constructor
+   */
   public MockWeapon() {
     this.baseDamage = 10;
     this.maxAmmo = 10;

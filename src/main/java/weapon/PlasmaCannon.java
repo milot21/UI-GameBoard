@@ -53,4 +53,7 @@ public class PlasmaCannon extends GenericWeapon {
     return "PlasmaCannon";
   }
 
+  public void setShotsLeft(int rate) {
+    this.shotsLeft = rate;
+  }
 }

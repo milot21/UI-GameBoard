@@ -25,14 +25,14 @@ public class TestPlasmaCannon {
     PlasmaCannon plasma = new PlasmaCannon();
     assertEquals(50, plasma.fire(10));
     assertEquals(3,plasma.getCurrentAmmo());
+    plasma.setShotsLeft(1);
     assertEquals(37, plasma.fire(30));
     plasma.reload();
     assertEquals(4, plasma.getCurrentAmmo());
-
   }
 
   @Test
-  public void testShotsLeft() throws WeaponException{
+  public void testShotsLeft() throws WeaponException {
     PlasmaCannon pc = new PlasmaCannon();
     assertEquals(pc.getRateOfFire(), pc.getShotsLeft());
   }

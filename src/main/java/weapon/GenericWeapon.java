@@ -23,21 +23,37 @@ public abstract class GenericWeapon implements Weapon {
 
   public abstract int fire(double distance) throws WeaponException;
 
-  public int getBaseDamage() { return baseDamage; }
+  public int getBaseDamage() {
+    return baseDamage;
+  }
 
-  public int getCurrentAmmo() { return currentAmmo; }
+  public int getCurrentAmmo() {
+    return currentAmmo;
+  }
 
-  public int getMaxAmmo() { return maxAmmo; }
+  public int getMaxAmmo() {
+    return maxAmmo;
+  }
 
-  public int getMaxRange() { return maxRange; }
+  public int getMaxRange() {
+    return maxRange;
+  }
 
-  public int getNumAttachments() { return 0; }
+  public int getNumAttachments() {
+    return 0;
+  }
 
-  public int getRateOfFire() { return rateOfFire; }
+  public int getRateOfFire() {
+    return rateOfFire;
+  }
 
-  public int getShotsLeft() { return shotsLeft; }
+  public int getShotsLeft() {
+    return shotsLeft;
+  }
 
-  public void reload() { currentAmmo = maxAmmo; }
+  public void reload() {
+    currentAmmo = maxAmmo;
+  }
 
   public abstract String toString();
 

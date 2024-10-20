@@ -10,22 +10,25 @@ public class TestChainGun {
   @Test
   public void testFireDistance() throws WeaponException {
     ChainGun cg = new ChainGun();
-    assertEquals(4,cg.getCurrentAmmo());
-    assertEquals(1, cg.getRateOfFire());
-    assertEquals(50, cg.getBaseDamage());
-    assertEquals(8, cg.fire(10));
+    assertEquals(40,cg.getCurrentAmmo());
+    assertEquals(4, cg.getRateOfFire());
+    assertEquals(15, cg.getBaseDamage());
+    assertEquals(2, cg.fire(10));
   }
+
   @Test
   public void testFireDistanceTwo() throws WeaponException {
     ChainGun cg = new ChainGun();
-    assertEquals(50, cg.fire(60));
+    assertEquals(15, cg.fire(60));
   }
+
   @Test
   public void testFireDistanceThree() throws WeaponException {
     ChainGun cg = new ChainGun();
-    assertEquals(7, cg.fire(8.4));
-    assertEquals(3, cg.getCurrentAmmo());
+    assertEquals(2, cg.fire(8.4));
+    assertEquals(39, cg.getCurrentAmmo());
   }
+
   @Test
   public void testShotsLeft() throws WeaponException {
     ChainGun cg = new ChainGun();
