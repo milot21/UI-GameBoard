@@ -2,7 +2,11 @@ package weapon;
 
 import exceptions.WeaponException;
 
-public abstract class MockWeapon extends GenericWeapon {
+/**
+ * @author Cameron
+ */
+
+public class MockWeapon extends GenericWeapon {
 
   public MockWeapon() {
     this.baseDamage = 10;
@@ -18,9 +22,12 @@ public abstract class MockWeapon extends GenericWeapon {
     if (distance < 0) {
       throw new WeaponException("Distance can't be negative.");
     }
+    if (shotsLeft <= 0) {
+      return 0;
+    }
+    shotsLeft--;
     if (distance > getMaxRange()) {
       currentAmmo--;
-
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
@@ -31,5 +38,19 @@ public abstract class MockWeapon extends GenericWeapon {
       return Math.max(damage, 0);
     }
     return 0;
+  }
+
+  @Override
+  public int fire(double distance) throws WeaponException {
+    return 0;
+  }
+
+  @Override
+  public String toString() {
+    return "MockWeapon";
+  }
+
+  public void setCurrentAmmo(int ammo) {
+    this.currentAmmo = ammo;
   }
 }
