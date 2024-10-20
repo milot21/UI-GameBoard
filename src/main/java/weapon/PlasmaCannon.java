@@ -2,6 +2,8 @@ package weapon;
 
 import exceptions.WeaponException;
 
+
+
 public class PlasmaCannon extends GenericWeapon {
   private int baseDamage;
   private int currentAmmo;
@@ -36,14 +38,17 @@ public class PlasmaCannon extends GenericWeapon {
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
-
       double ammo = (double) currentAmmo / maxAmmo;
       int damage = (int) (baseDamage * ammo);
       currentAmmo--;
       shotsLeft--;
       return Math.max(damage, 0);
     }
+    return 0;
+  }
 
+  @Override
+  public int fire(double distance) throws WeaponException {
     return 0;
   }
 
@@ -67,6 +72,8 @@ public class PlasmaCannon extends GenericWeapon {
     return 40;
   }
 
+
+
   @Override
   public int getNumAttachments() {
     return 0;
@@ -87,11 +94,18 @@ public class PlasmaCannon extends GenericWeapon {
     currentAmmo = maxAmmo;
   }
 
-  @Override
-  public String toString() {
-    return "The PlasmaCannon base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
-  }
 
   @Override
-  public void updateTime(int time) {}
+  public String toString() {
+    return "PlasmaCannon";
+  }
+
+
+  @Override
+  public void updateTime(int time) {
+    this.shotsLeft = this.rateOfFire;
+  }
+
+
+
 }

@@ -23,7 +23,7 @@ public class TestChainGun {
   @Test
   public void testFireDistanceThree() throws WeaponException {
     ChainGun cg = new ChainGun();
-    assertEquals(0, cg.fire(80));
+    assertEquals(7, cg.fire(8.4));
     assertEquals(3, cg.getCurrentAmmo());
   }
   @Test

@@ -18,11 +18,12 @@ public class ChainGun extends GenericWeapon {
    */
 
   public ChainGun() {
-    this.baseDamage = 50;
-    this.maxAmmo = 4;
+    this.baseDamage = 15; //50
+    this.maxRange = 60;
+    this.maxAmmo = 40; //4
     this.currentAmmo = maxAmmo;
-    this.rateOfFire = 1;
-    shotsLeft = rateOfFire;
+    this.rateOfFire = 4; //1
+    this.shotsLeft = this.rateOfFire;
   }
 
   @Override
@@ -47,6 +48,30 @@ public class ChainGun extends GenericWeapon {
     }
     return 0;
   }
+
+  @Override
+  public int fire(double distance) throws WeaponException {
+    if (distance < 0) {
+      throw new WeaponException("Weapon distance can't be negative.");
+    }
+    if (shotsLeft <= 0) {
+      return 0;
+    }
+    if (distance > getMaxRange()) {
+      currentAmmo--;
+      shotsLeft--;
+      return 0;
+    }
+    if (currentAmmo > 0 && distance <= getMaxRange()) {
+      double damagefloat = (double) distance / getMaxRange();
+      int damage = (int) (baseDamage * damagefloat);
+      currentAmmo--;
+      shotsLeft--;
+      return Math.max(damage, 0);
+    }
+    return 0;
+  }
+
 
   @Override
   public int getBaseDamage() {
@@ -90,9 +115,11 @@ public class ChainGun extends GenericWeapon {
 
   @Override
   public String toString() {
-    return "The ChainGun base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
+    return "ChainGun";
   }
 
   @Override
-  public void updateTime(int time) {}
+  public void updateTime(int time) {
+    this.shotsLeft = this.rateOfFire;
+  }
 }

@@ -21,6 +21,8 @@ public abstract class GenericWeapon implements Weapon {
 
   public abstract int fire(int distance) throws WeaponException;
 
+  public abstract int fire(double distance) throws WeaponException;
+
   public int getBaseDamage() { return baseDamage; }
 
   public int getCurrentAmmo() { return currentAmmo; }
@@ -39,5 +41,7 @@ public abstract class GenericWeapon implements Weapon {
 
   public abstract String toString();
 
-  public void updateTime(int time) {}
+  public void updateTime(int time) {
+    this.shotsLeft = this.rateOfFire;
+  }
 }

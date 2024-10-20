@@ -1,11 +1,6 @@
 package weapon;
 
-
 import exceptions.WeaponException;
-
-/**
- * @author milot
- */
 
 public class Pistol extends GenericWeapon {
   private int baseDamage;
@@ -44,6 +39,11 @@ public class Pistol extends GenericWeapon {
       shotsLeft--;
       return Math.max(damage, 0);
     }
+    return 0;
+  }
+
+  @Override
+  public int fire(double distance) throws WeaponException {
     return 0;
   }
 
@@ -90,11 +90,11 @@ public class Pistol extends GenericWeapon {
 
   @Override
   public String toString() {
-    return "The Pistol base damage: " + baseDamage + ",Ammo: " + currentAmmo + "/" + maxAmmo;
+    return "Pistol";
   }
 
   @Override
   public void updateTime(int time) {
-
+    this.shotsLeft = this.rateOfFire;
   }
 }

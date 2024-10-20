@@ -16,7 +16,7 @@ public abstract class Attachment implements Weapon {
 
   public abstract int fire(int distance) throws WeaponException;
 
-  public int getBaseDamage(){
+  public int getBaseDamage() {
     return base.getBaseDamage();
   }
 
@@ -48,7 +48,7 @@ public abstract class Attachment implements Weapon {
     base.reload();
   }
 
-  public void updateTime(int time){
+  public void updateTime(int time) {
     base.updateTime(time);
   }
 }
