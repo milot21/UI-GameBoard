@@ -1,11 +1,8 @@
 # Lab 4 Description
 
-Please write a brief description here.
+Added functionality for LifeForms to pick up and drop various weapons with different combinations of attachments
 
 # Team Contract
-
-(Answer each of the following questions. Add anything you want at the bottom of
-the section.)
 
 **Is it acceptable for one or two team members to do more work than the others
 in order to get the team an A?**
@@ -38,13 +35,13 @@ Everybody should stay on the same page and communicate with the team. If one mem
 | Pistol Class | Milot | 10/15 | Done |
 | Plasma Cannon Class | Milot | 10/15 | Done |
 | Chain Gun Class | Milot | 10/15 | Done |
-| GenericWeapon Class | Cameron | 10/17 |  |
-| Attachment Class | Abbey | 10/18 |  |
-| Power Booster Class | Mohammed | 10/20 |  |
-| Stabilizer Class | Mohammed | 10/20 |  |
-| Scope Class | Mohammed | 10/20 |  |
-| Update ReadMe | Cameron | 10/20 | In progress |
-| Create pdf and submit | Abbey | 10/21 |  |
+| GenericWeapon Class | Cameron | 10/17 | Done |
+| Attachment Class | Abby | 10/18 | Done |
+| Power Booster Class | Mohammed | 10/20 | Done |
+| Stabilizer Class | Mohammed | 10/20 | Done |
+| Scope Class | Mohammed | 10/20 | Done |
+| Update ReadMe | Cameron | 10/20 | Done |
+| Create pdf and submit | Abby | 10/21 |  |
 
 # Team Meeting Log
 
@@ -54,4 +51,5 @@ Everybody should stay on the same page and communicate with the team. If one mem
 | 2 | 5p - 6p, 10/07 | MCT165 | All members | Discussed team contract and wrote up full UML |
 | 3 | 5p - 6p, 10/09 | MCT165 | All members | Divided up workload/assigned roles |
 | 4 | 1p - 1:30p, 10/16 | CUB234 | All members | Sorted out some problems and added the correct instructor tests |
-| 5 |  |  |  |  |
+| 5 | 10:30p - 12p, 10/20 | Online | All members | Worked on fixing some bugs w/ attachments |
+| 6 | 4:45p - 6p, 10/21 | MCT162 | All members | Fixed bugs and finished lab |
