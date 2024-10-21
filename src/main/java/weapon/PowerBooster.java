@@ -18,10 +18,14 @@ public class PowerBooster extends Attachment{
     if (distance > getMaxRange()) {
       return 0;
     }
-    int baseDamage = base.fire(distance);
-    double newDamage = baseDamage * (1 +(getCurrentAmmo() / getMaxAmmo()));
+
     if(distance <= getMaxRange()) {
-      return Double.valueOf(Math.floor(newDamage)).intValue();
+      double baseDamage = base.fire(distance);
+      double curr = base.getCurrentAmmo()+1;
+      double max = base.getMaxAmmo();
+      double cm = (curr/max);
+      double moreDamage = baseDamage * (1 + cm);
+      return Double.valueOf(Math.floor(moreDamage)).intValue();
     }
     return 0;
   }
