@@ -10,14 +10,17 @@ public class Scope extends Attachment{
   }
 
   public int fire(int distance) throws WeaponException {
-    if(base.getMaxRange() < distance){
-      Double.valueOf(Math.floor(base.getBaseDamage() + 5)).intValue();
+    if (distance < 0) {
+      throw new WeaponException("Weapon distance can't be negative");
     }
-    else{
-      Double.valueOf(Math.floor(base.getBaseDamage()
-              *(1+((double) (getMaxRange() - distance) / distance)))).intValue();
+    if(getMaxRange() < distance){
+      Double.valueOf(Math.floor(getBaseDamage() + 5)).intValue();
     }
-    return base.getBaseDamage();
+    else if(distance <= getMaxRange()){
+      Double.valueOf(Math.floor(getBaseDamage()
+              *(1+((double) (getMaxRange() - distance) / getMaxRange())))).intValue();
+    }
+    return 0;
   }
 
   @Override

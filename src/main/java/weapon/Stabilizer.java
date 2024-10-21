@@ -5,12 +5,16 @@ public class Stabilizer extends Attachment{
     this.base = baseWeapon;
   }
 
-  public int fire(int damage) {
+  public int fire(int distance) {
+
     if(getCurrentAmmo() == 0){
       base.reload();
     }
-    return Double.valueOf(Math.floor(base.getBaseDamage()
-            + (base.getBaseDamage() * .25))).intValue();
+    if(distance <= getMaxRange()) {
+      return Double.valueOf(Math.floor(base.getBaseDamage()
+              + (base.getBaseDamage() * .25))).intValue();
+    }
+    return 0;
   }
 
   @Override

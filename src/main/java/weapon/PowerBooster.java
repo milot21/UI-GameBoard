@@ -9,8 +9,20 @@ public class PowerBooster extends Attachment{
   }
 
   public int fire(int distance) throws WeaponException{
-    return Double.valueOf(Math.floor(base.getBaseDamage()
-            * (1 + ((double) base.getCurrentAmmo() / base.getMaxAmmo())))).intValue();
+    if (distance < 0) {
+      throw new WeaponException("Weapon distance can't be negative");
+    }
+    if (getShotsLeft() <= 0) {
+      return 0;
+    }
+    if (distance > getMaxRange()) {
+      return 0;
+    }
+    if(distance <= getMaxRange()) {
+      return Double.valueOf(Math.floor(getBaseDamage() *
+              (1 + (getCurrentAmmo() / getMaxAmmo())))).intValue();
+    }
+    return 0;
   }
 
   @Override
