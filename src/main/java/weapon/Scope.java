@@ -3,31 +3,33 @@ package weapon;
 import exceptions.WeaponException;
 
 public class Scope extends Attachment{
-
+private int newRange;
   public Scope(Weapon base){
     this.base = base;
+    newRange = base.getMaxRange() + 10;
     //Double.valueOf(Math.floor(base.getMaxRange() + 10)).intValue();
   }
-
+  @Override
   public int fire(int distance) throws WeaponException {
     if (distance < 0) {
       throw new WeaponException("Weapon distance can't be negative");
     }
-    int baseDamage = base.fire(distance);
-    double newDamage = baseDamage + 5;
-    if(getMaxRange() < distance && distance <= getMaxRange()+10){
-      Double.valueOf(Math.floor(newDamage)).intValue();
+    if (distance > newRange) {
+      base.fire(distance);
+      return 0;
     }
-    else if (distance <= getMaxRange()) {
-      double newDamageTwo = baseDamage * (1 + ((getMaxRange() - (distance) / getMaxRange())));
-      Double.valueOf(Math.floor(newDamageTwo)).intValue();
+    if (distance > base.getMaxRange()) {
+      return base.fire(base.getMaxRange()) + 5;
+
+    } else {
+      double scopeDamage = base.fire(distance) * (1 + (((double) (newRange - distance) / newRange)));
+      return Double.valueOf(Math.floor(scopeDamage)).intValue();
     }
-    return 0;
   }
 
   @Override
   public int getMaxRange(){
-    return base.getMaxRange();
+    return newRange;
   }
 
   @Override
@@ -37,9 +39,6 @@ public class Scope extends Attachment{
 
   @Override
   public int getNumAttachments() {
-    if (this.toString().contains(" +Scope")) {
-      return 1 + base.getNumAttachments();
-    }
-    return base.getNumAttachments();
+    return 1 + base.getNumAttachments();
   }
 }
