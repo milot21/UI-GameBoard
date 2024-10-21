@@ -1,5 +1,6 @@
 package weapon;
 
+import exceptions.AttachmentException;
 import exceptions.WeaponException;
 
 /**
@@ -39,7 +40,7 @@ public abstract class GenericWeapon implements Weapon {
     return maxRange;
   }
 
-  public int getNumAttachments() {
+  public int getNumAttachments() throws AttachmentException {
     return 0;
   }
 

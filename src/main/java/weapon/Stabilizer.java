@@ -1,24 +1,39 @@
 package weapon;
 
+import exceptions.AttachmentException;
+import exceptions.WeaponException;
+
 public class Stabilizer extends Attachment{
-  public Stabilizer(Weapon baseWeapon) {
+  public Stabilizer(Weapon baseWeapon) throws AttachmentException {
     this.base = baseWeapon;
   }
 
-  public int fire(int distance) {
+  @Override
+  public int fire(int distance) throws WeaponException {
 
-    if(getCurrentAmmo() == 0){
-      base.reload();
-    }
-    if(distance <= getMaxRange()) {
-      return Double.valueOf(Math.floor(base.getBaseDamage()
-              + (base.getBaseDamage() * .25))).intValue();
-    }
-    return 0;
+      int baseDamage = base.fire(distance);
+      double newDamage = baseDamage * 1.25;
+
+      if (getCurrentAmmo() == 0){
+        base.reload();
+      }
+      return Double.valueOf(Math.floor(newDamage)).intValue();
+
+
   }
 
   @Override
   public String toString() {
-    return super.toString() + " Stabilizer";
+    return base.toString() + " +Stabilizer";
   }
-}
+
+  @Override
+  public int getNumAttachments() {
+    if (this.toString().contains(" +Stabilizer")) {
+      return 1 + base.getNumAttachments();
+    }
+    return base.getNumAttachments();
+  }
+
+  }
+

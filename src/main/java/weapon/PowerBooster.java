@@ -18,15 +18,24 @@ public class PowerBooster extends Attachment{
     if (distance > getMaxRange()) {
       return 0;
     }
+    int baseDamage = base.fire(distance);
+    double newDamage = baseDamage * (1 +(getCurrentAmmo() / getMaxAmmo()));
     if(distance <= getMaxRange()) {
-      return Double.valueOf(Math.floor(getBaseDamage() *
-              (1 + (getCurrentAmmo() / getMaxAmmo())))).intValue();
+      return Double.valueOf(Math.floor(newDamage)).intValue();
     }
     return 0;
   }
 
   @Override
   public String toString() {
-    return super.toString() + "PowerBooster";
+    return base.toString() + " +PowerBooster";
+  }
+
+  @Override
+  public int getNumAttachments() {
+    if (this.toString().contains(" +PowerBooster")) {
+      return 1 + base.getNumAttachments();
+    }
+    return base.getNumAttachments();
   }
 }
