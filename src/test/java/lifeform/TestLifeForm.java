@@ -1,6 +1,6 @@
 package lifeform;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import exceptions.WeaponException;
 import gameplay.SimpleTimer;
@@ -87,21 +87,21 @@ public class TestLifeForm {
     assertEquals(25, bob.getCurrentLifePoints());
   }
 
-//  @Test
-//  public void testAttack() {
-//    LifeForm bob = new MockLifeForm("Bob", 40, 5);
-//    LifeForm steve = new MockLifeForm("Steve", 30, 8);
-//    bob.attack(steve);
-//    assertEquals(25, steve.getCurrentLifePoints());
-//  }
-//
-//  @Test
-//  public void testDeadCantAttack() {
-//    LifeForm bob = new MockLifeForm("Bob", 0, 5);
-//    LifeForm steve = new MockLifeForm("Steve", 30, 8);
-//    bob.attack(steve);
-//    assertEquals(30, steve.getCurrentLifePoints());
-//  }
+  @Test
+  public void testAttack() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    LifeForm steve = new MockLifeForm("Steve", 30, 8);
+    bob.attack(steve,5);
+    assertEquals(25, steve.getCurrentLifePoints());
+  }
+
+  @Test
+  public void testDeadCantAttack1() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 0, 5);
+    LifeForm steve = new MockLifeForm("Steve", 30, 8);
+    bob.attack(steve,10);
+    assertEquals(30, steve.getCurrentLifePoints());
+  }
 
   @Test
   public void testPickUpWeapon() {
@@ -157,7 +157,6 @@ public class TestLifeForm {
     bob.attack(steve, 5);
     assertEquals(49, steve.getCurrentLifePoints());
   }
-  
 
   @Test
   public void testMeleeOutOfRange() throws WeaponException {

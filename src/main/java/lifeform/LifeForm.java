@@ -98,23 +98,38 @@ public abstract class LifeForm {
     }
   }
 
-    public boolean pickUpWeapon (Weapon weapon){
-      if (this.weapon == null) {
-        this.weapon = weapon;
-        return true;
-      } else
-        return false;
-    }
-    public Weapon dropWeapon () {
-      Weapon droppedWeapon = weapon;
-      weapon = null;
-      return droppedWeapon;
-    }
-    public boolean hasWeapon () {
-      if (weapon != null) {
-        return true;
-      }
+  /**
+   * Has a LifeForm pick up a weapon if it is not already holding one
+   * @param weapon
+   * @return
+   */
+  public boolean pickUpWeapon(Weapon weapon) {
+    if (this.weapon == null) {
+      this.weapon = weapon;
+      return true;
+    } else {
       return false;
     }
-
   }
+
+  /**
+   * If a LifeForm is holding a weapon it will drop it
+   * @return weapon it is holding
+   */
+  public Weapon dropWeapon() {
+    Weapon droppedWeapon = weapon;
+    weapon = null;
+    return droppedWeapon;
+  }
+
+  /**
+   * returns true is LifeForm has a weapon, False if not holding weapon
+   * @return
+   */
+  public boolean hasWeapon() {
+    if (weapon != null) {
+      return true;
+    }
+    return false;
+  }
+}
