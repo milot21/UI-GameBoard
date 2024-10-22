@@ -85,8 +85,7 @@ public abstract class LifeForm {
       if ((weapon == null) && (distance <= 5)) {
         opponent.takeHit(this.getAttackStrength());
       } else {
-        if ((weapon != null) && (weapon.getCurrentAmmo() > 0)
-                && (distance <= weapon.getMaxRange())) {
+        if ((weapon != null) && (weapon.getCurrentAmmo() > 0)) {
           int damage = weapon.fire(distance);
           opponent.takeHit(damage);
         } else {
@@ -100,6 +99,7 @@ public abstract class LifeForm {
 
   /**
    * Has a LifeForm pick up a weapon if it is not already holding one
+   *
    * @param weapon
    * @return
    */
@@ -114,6 +114,7 @@ public abstract class LifeForm {
 
   /**
    * If a LifeForm is holding a weapon it will drop it
+   *
    * @return weapon it is holding
    */
   public Weapon dropWeapon() {
@@ -124,6 +125,7 @@ public abstract class LifeForm {
 
   /**
    * returns true is LifeForm has a weapon, False if not holding weapon
+   *
    * @return
    */
   public boolean hasWeapon() {

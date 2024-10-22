@@ -33,6 +33,7 @@ public class PowerBooster extends Attachment {
       return 0;
     }
     if (distance > getMaxRange()) {
+      base.fire(distance);
       return 0;
     }
 
