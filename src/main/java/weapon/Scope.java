@@ -1,14 +1,22 @@
 package weapon;
 
+import exceptions.AttachmentException;
 import exceptions.WeaponException;
 
 public class Scope extends Attachment{
 private int newRange;
-  public Scope(Weapon base){
-    this.base = base;
+  public Scope(Weapon baseWeapon){
+    super(baseWeapon);
+    if (baseWeapon.getNumAttachments() < 2) {
+      base = baseWeapon;
+    }
+    else {
+      throw new AttachmentException("Too many attachments");
+    }
     newRange = base.getMaxRange() + 10;
     //Double.valueOf(Math.floor(base.getMaxRange() + 10)).intValue();
   }
+
   @Override
   public int fire(int distance) throws WeaponException {
     if (distance < 0) {

@@ -5,7 +5,13 @@ import exceptions.WeaponException;
 
 public class Stabilizer extends Attachment{
   public Stabilizer(Weapon baseWeapon) throws AttachmentException {
-    this.base = baseWeapon;
+    super(baseWeapon);
+    if (baseWeapon.getNumAttachments() < 2) {
+      base = baseWeapon;
+    }
+    else {
+      throw new AttachmentException("Too many attachments");
+    }
   }
 
   @Override
