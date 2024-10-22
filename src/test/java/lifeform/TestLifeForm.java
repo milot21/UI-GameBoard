@@ -2,7 +2,14 @@ package lifeform;
 
 import static org.junit.Assert.*;
 
+import exceptions.WeaponException;
+import gameplay.SimpleTimer;
+import gameplay.TimerObserver;
 import org.junit.Test;
+import weapon.ChainGun;
+import weapon.Pistol;
+import weapon.PlasmaCannon;
+import weapon.Weapon;
 
 /**
  * Tests the functionality provided by the LifeForm class
@@ -80,20 +87,105 @@ public class TestLifeForm {
     assertEquals(25, bob.getCurrentLifePoints());
   }
 
+//  @Test
+//  public void testAttack() {
+//    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+//    LifeForm steve = new MockLifeForm("Steve", 30, 8);
+//    bob.attack(steve);
+//    assertEquals(25, steve.getCurrentLifePoints());
+//  }
+//
+//  @Test
+//  public void testDeadCantAttack() {
+//    LifeForm bob = new MockLifeForm("Bob", 0, 5);
+//    LifeForm steve = new MockLifeForm("Steve", 30, 8);
+//    bob.attack(steve);
+//    assertEquals(30, steve.getCurrentLifePoints());
+//  }
+
   @Test
-  public void testAttack() {
+  public void testPickUpWeapon() {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
-    LifeForm steve = new MockLifeForm("Steve", 30, 8);
-    bob.attack(steve);
-    assertEquals(25, steve.getCurrentLifePoints());
+    PlasmaCannon p = new PlasmaCannon();
+    assertEquals(true, bob.pickUpWeapon(p));
   }
 
   @Test
-  public void testDeadCantAttack() {
-    LifeForm bob = new MockLifeForm("Bob", 0, 5);
-    LifeForm steve = new MockLifeForm("Steve", 30, 8);
-    bob.attack(steve);
-    assertEquals(30, steve.getCurrentLifePoints());
+  public void testCantPickUp2Weapons() {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    PlasmaCannon p = new PlasmaCannon();
+    assertEquals(true, bob.pickUpWeapon(p));
+    ChainGun c = new ChainGun();
+    assertEquals(false, bob.pickUpWeapon(c));
   }
+
+  @Test
+  public void testDropWeapon() {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    PlasmaCannon p = new PlasmaCannon();
+    assertEquals(true, bob.pickUpWeapon(p));
+    assertEquals(p, bob.dropWeapon());
+  }
+
+  @Test
+  public void testWeaponAmmoInRange() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    LifeForm steve = new MockLifeForm("Steve", 60, 2);
+    PlasmaCannon p = new PlasmaCannon();
+    bob.pickUpWeapon(p);
+    bob.attack(steve, 10);
+    assertEquals(10, steve.getCurrentLifePoints());
+    assertEquals(3, p.getCurrentAmmo());
+  }
+
+  @Test
+  public void testWeaponAmmoInRange2() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    LifeForm steve = new MockLifeForm("Steve", 60, 2);
+    ChainGun c = new ChainGun();
+    bob.pickUpWeapon(c);
+    bob.attack(steve, 20);
+    assertEquals(55, steve.getCurrentLifePoints());
+  }
+
+  @Test
+  public void testWeaponAmmoInRange3() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    LifeForm steve = new MockLifeForm("Steve", 60, 2);
+    Pistol r = new Pistol();
+    bob.pickUpWeapon(r);
+    bob.attack(steve, 5);
+    assertEquals(49, steve.getCurrentLifePoints());
+  }
+  
+
+  @Test
+  public void testMeleeOutOfRange() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    LifeForm steve = new MockLifeForm("Steve", 60, 2);
+    bob.attack(steve, 8);
+    assertEquals(60, steve.getCurrentLifePoints());
+  }
+
+  @Test
+  public void testDeadCantAttack() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 0, 5);
+    LifeForm steve = new MockLifeForm("Steve", 60, 2);
+    bob.attack(steve, 8);
+    assertEquals(60, steve.getCurrentLifePoints());
+  }
+
+  @Test
+  public void testReload() throws WeaponException {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    PlasmaCannon p = new PlasmaCannon();
+    bob.pickUpWeapon(p);
+    p.fire(10);
+    assertEquals(3, p.getCurrentAmmo());
+    p.reload();
+    assertEquals(4, p.getCurrentAmmo());
+
+  }
+
 }
 
