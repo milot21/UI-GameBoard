@@ -13,7 +13,11 @@ public abstract class Attachment implements Weapon {
   /**
    * Constructor
    */
-  public Attachment() {}
+  public Attachment(Weapon baseWeapon) throws AttachmentException {
+    if (baseWeapon.getNumAttachments() >= 2) {
+      throw new AttachmentException("Too many attachments");
+    }
+  }
 
   public abstract int fire(int distance) throws WeaponException;
 
@@ -34,7 +38,7 @@ public abstract class Attachment implements Weapon {
   }
 
   public int getNumAttachments() {
-    return base.getNumAttachments();
+    return 1 + base.getNumAttachments();
   }
 
   public int getRateOfFire() {
