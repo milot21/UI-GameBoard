@@ -1,5 +1,8 @@
 package lifeform;
 
+import exceptions.WeaponException;
+import weapon.Weapon;
+
 /**
  * Keeps track of the information associated with a simple life form.
  * Also provides the functionality related to the life form.
@@ -8,6 +11,7 @@ public abstract class LifeForm {
   private String myName;
   protected int currentLifePoints;
   protected int attackStrength;
+  protected Weapon weapon;
 
   /**
    * Create an instance
@@ -68,12 +72,66 @@ public abstract class LifeForm {
   }
 
   /**
-   * Allows a LifeForm to attack a different LifeForm
+   * Allows a LifeForm to attack a different LifeForm.
+   *
    * @param opponent
+   * @param distance
+   * @throws WeaponException
    */
-  public void attack(LifeForm opponent) {
-    if (this.getCurrentLifePoints() > 0) {
-      opponent.takeHit(this.getAttackStrength());
+  public void attack(LifeForm opponent, int distance) throws WeaponException {
+    if (this.getCurrentLifePoints() == 0) {
+      opponent.takeHit(0);
+    } else {
+      if ((weapon == null) && (distance <= 5)) {
+        opponent.takeHit(this.getAttackStrength());
+      } else {
+        if ((weapon != null) && (weapon.getCurrentAmmo() > 0)) {
+          int damage = weapon.fire(distance);
+          opponent.takeHit(damage);
+        } else {
+          if ((weapon != null) && (weapon.getCurrentAmmo() == 0) && (distance <= 5)) {
+            opponent.takeHit(this.getAttackStrength());
+          }
+        }
+      }
     }
+  }
+
+  /**
+   * Has a LifeForm pick up a weapon if it is not already holding one
+   *
+   * @param weapon
+   * @return
+   */
+  public boolean pickUpWeapon(Weapon weapon) {
+    if (this.weapon == null) {
+      this.weapon = weapon;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  /**
+   * If a LifeForm is holding a weapon it will drop it
+   *
+   * @return weapon it is holding
+   */
+  public Weapon dropWeapon() {
+    Weapon droppedWeapon = weapon;
+    weapon = null;
+    return droppedWeapon;
+  }
+
+  /**
+   * returns true is LifeForm has a weapon, False if not holding weapon
+   *
+   * @return
+   */
+  public boolean hasWeapon() {
+    if (weapon != null) {
+      return true;
+    }
+    return false;
   }
 }
