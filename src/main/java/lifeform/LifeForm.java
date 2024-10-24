@@ -4,7 +4,7 @@ import exceptions.WeaponException;
 import weapon.Weapon;
 
 /**
- * Keeps track of the information associated with a simple life form.
+ * Keeps track of the dinformation associated with a simple life form.
  * Also provides the functionality related to the life form.
  */
 public abstract class LifeForm {
