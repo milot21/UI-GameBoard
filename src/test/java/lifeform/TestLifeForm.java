@@ -183,8 +183,30 @@ public class TestLifeForm {
     assertEquals(3, p.getCurrentAmmo());
     p.reload();
     assertEquals(4, p.getCurrentAmmo());
-
   }
 
+  @Test
+  public void testStoreValidRowCol() {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    bob.setLocation(1, 2);
+    assertEquals(1, bob.getCol());
+    assertEquals(2, bob.getRow());
+  }
+
+  @Test
+  public void testRowColInitialized() {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    assertEquals(-1, bob.getRow());
+    assertEquals(-1, bob.getCol());
+  }
+
+  @Test
+  public void testSetLocationNegative() {
+    LifeForm bob = new MockLifeForm("Bob", 40, 5);
+    bob.setLocation(-1, 2);
+    assertEquals(-1, bob.getRow());
+    assertEquals(-1, bob.getCol());
+
+  }
 }
 
