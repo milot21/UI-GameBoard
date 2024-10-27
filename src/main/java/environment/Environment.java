@@ -46,8 +46,21 @@ public class Environment {
     return cells[row][col].getLifeForm();
   }
 
+  /**
+   * clears the lifeForms out the board
+   * clears the weapons off the board
+   * */
+
   public void clearBoard() {
-    e = null;
+    for (int row = 0; row < e.getNumRows(); row++ ) {
+      for (int col = 0; col < e.getNumCols(); col++) {
+        removeLifeForm(row, col);
+        Weapon[] weaponsInCell = getWeapons(row, col);
+        for (Weapon weapon : weaponsInCell) {
+          removeWeapon(weapon, row, col);
+        }
+      }
+    }
   }
 
   /**

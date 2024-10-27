@@ -15,11 +15,15 @@ public class TestEnvironment {
   public void testInitializeSingletonEnvironment() throws EnvironmentException, RecoveryRateException {
     Environment e = Environment.getEnvironment(100,100);
     Human Milot = new Human("Milot", 100, 40);
+    //assertEquals(100, e.getNumCols());
     e.addLifeForm(Milot, 99, 99);
+
     assertEquals(e.getLifeForm(99,99), Milot);
     Alien alien = new Alien("Buzz", 100);
     e.addLifeForm(alien, 1,1);
     assertEquals(e.getLifeForm(1,1), alien);
+    e.clearBoard();
+   assertEquals(e.getLifeForm(1,1), alien );
   }
 
   /////////////////////////////////////////////////////////
