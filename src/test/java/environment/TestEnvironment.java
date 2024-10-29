@@ -23,7 +23,11 @@ public class TestEnvironment {
     e.addLifeForm(alien, 1,1);
     assertEquals(e.getLifeForm(1,1), alien);
     e.clearBoard();
-   assertEquals(e.getLifeForm(1,1), alien );
+    assertEquals(e.getLifeForm(1,1), null );
+    assertEquals(e.getNumCols(), 100);
+    assertEquals(e.getNumRows(), 100);
+
+
   }
 
   /////////////////////////////////////////////////////////

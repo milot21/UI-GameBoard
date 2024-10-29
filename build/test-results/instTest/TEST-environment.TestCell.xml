@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="environment.TestCell" tests="5" skipped="0" failures="2" errors="0" timestamp="2024-10-29T01:28:21" hostname="DESKTOP-EIBMS7V" time="0.019">
+<testsuite name="environment.TestCell" tests="5" skipped="0" failures="2" errors="0" timestamp="2024-10-29T02:45:00" hostname="DESKTOP-EIBMS7V" time="0.044">
   <properties/>
-  <testcase name="testSetLifeForm" classname="environment.TestCell" time="0.007"/>
-  <testcase name="testRemoveLifeForm" classname="environment.TestCell" time="0.0"/>
-  <testcase name="testAddWeapons" classname="environment.TestCell" time="0.009">
+  <testcase name="testSetLifeForm" classname="environment.TestCell" time="0.02"/>
+  <testcase name="testRemoveLifeForm" classname="environment.TestCell" time="0.001"/>
+  <testcase name="testAddWeapons" classname="environment.TestCell" time="0.014">
     <failure message="java.lang.AssertionError" type="java.lang.AssertionError">java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)

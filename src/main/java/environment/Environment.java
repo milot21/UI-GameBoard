@@ -94,23 +94,39 @@ public class Environment {
   }
 
   public boolean addWeapon(Weapon weapon, int row, int col) {
-    return false;
+    return cells[row][col].addWeapon(weapon);
   }
 
   public Weapon removeWeapon(Weapon weapon, int row, int col) {
-    return null;
+    if (cells[row][col] == null) {
+      return null;
+    }
+    return cells[row][col].removeWeapon(weapon);
   }
 
   public int getNumCols() {
-    return 0;
+    return cells[0].length;
   }
 
   public int getNumRows() {
-    return 0;
+    return cells.length;
   }
 
   public Weapon[] getWeapons(int row, int col) {
-    return null;
+    if (cells[row][col] == null) {
+      return new Weapon[0];
+    }
+
+    Weapon weapon1 = cells[row][col].getWeapon1();
+    Weapon weapon2 = cells[row][col].getWeapon2();
+    if (weapon1 != null && weapon2 != null) {
+      return new Weapon[]{weapon1,weapon2};
+    } else if (weapon1 != null) {
+      return new Weapon[]{weapon1};
+    } else if (weapon2 != null) {
+      return new Weapon[]{weapon2};
+    }
+      return new Weapon[0];
   }
 
   public double getDistance(int row1, int col1, int row2, int col2) throws EnvironmentException {
