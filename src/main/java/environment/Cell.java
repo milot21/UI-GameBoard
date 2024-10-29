@@ -1,6 +1,7 @@
 package environment;
 
 import lifeform.LifeForm;
+import weapon.Weapon;
 
 /**
  * A Cell that can hold a LifeForm
@@ -33,5 +34,25 @@ public class Cell {
 
   public void removeLifeForm() {
     this.entity = null;
+  }
+
+  public boolean addWeapon(Weapon weapon) {
+    return false;
+  }
+
+  public Weapon removeWeapon(Weapon weapon) {
+    return null;
+  }
+
+  public Weapon getWeapon1() {
+    return null;
+  }
+
+  public Weapon getWeapon2() {
+    return null;
+  }
+
+  public int getWeaponsCount() {
+    return 0;
   }
 }

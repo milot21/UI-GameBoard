@@ -68,4 +68,9 @@ public class TestCell {
     cell.removeLifeForm();
     assertNull(cell.getLifeForm());
   }
+
+  @Test
+  public void testInitializationNewCell() {
+
+  }
 }
