@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="environment.TestEnvironment" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-10-27T01:45:59" hostname="DESKTOP-EIBMS7V" time="0.009">
+  <properties/>
+  <testcase name="testInitializeSingletonEnvironment" classname="environment.TestEnvironment" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

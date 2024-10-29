@@ -1,0 +1,73 @@
+Index: src/main/java/weapon/Scope.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package weapon;\r\n\r\nimport exceptions.WeaponException;\r\n\r\npublic class Scope extends Attachment{\r\nprivate int newRange;\r\n  public Scope(Weapon base){\r\n    this.base = base;\r\n    newRange = base.getMaxRange() + 10;\r\n    //Double.valueOf(Math.floor(base.getMaxRange() + 10)).intValue();\r\n  }\r\n  @Override\r\n  public int fire(int distance) throws WeaponException {\r\n    if (distance < 0) {\r\n      throw new WeaponException(\"Weapon distance can't be negative\");\r\n    }\r\n    if (distance > newRange) {\r\n      base.fire(distance);\r\n      return 0;\r\n    }\r\n    if (distance > base.getMaxRange()) {\r\n      return base.fire(base.getMaxRange()) + 5;\r\n\r\n    } else {\r\n      double scopeDamage = base.fire(distance) * (1 + (((double) (newRange - distance) / newRange)));\r\n      return Double.valueOf(Math.floor(scopeDamage)).intValue();\r\n    }\r\n  }\r\n\r\n  @Override\r\n  public int getMaxRange(){\r\n    return newRange;\r\n  }\r\n\r\n  @Override\r\n  public String toString() {\r\n    return base.toString() + \" +Scope\";\r\n  }\r\n\r\n  @Override\r\n  public int getNumAttachments() {\r\n    return 1 + base.getNumAttachments();\r\n  }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/weapon/Scope.java b/src/main/java/weapon/Scope.java
+--- a/src/main/java/weapon/Scope.java	(revision 51abe6a4bcf436ef9438d42e085cf7ad689a124a)
++++ b/src/main/java/weapon/Scope.java	(date 1729566673231)
+@@ -15,21 +15,23 @@
+       throw new WeaponException("Weapon distance can't be negative");
+     }
+     if (distance > newRange) {
+-      base.fire(distance);
++      this.base.fire(distance);
+       return 0;
+     }
+     if (distance > base.getMaxRange()) {
+-      return base.fire(base.getMaxRange()) + 5;
++      return (int) Math.floor((double)this.base.fire(this.base.getMaxRange())) + 5;
+ 
+     } else {
+       double scopeDamage = base.fire(distance) * (1 + (((double) (newRange - distance) / newRange)));
+-      return Double.valueOf(Math.floor(scopeDamage)).intValue();
++      //return Double.valueOf(Math.floor(scopeDamage)).intValue();
++      return (int)Math.floor(scopeDamage);
++
+     }
+   }
+ 
+   @Override
+-  public int getMaxRange(){
+-    return newRange;
++  public int getMaxRange() {
++    return this.newRange;
+   }
+ 
+   @Override
+@@ -39,6 +41,6 @@
+ 
+   @Override
+   public int getNumAttachments() {
+-    return 1 + base.getNumAttachments();
++    return 1 + this.base.getNumAttachments();
+   }
+ }
+Index: src/test/java/weapon/TestScope.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package weapon;\r\n\r\nimport exceptions.WeaponException;\r\nimport org.junit.Test;\r\n\r\nimport static org.junit.Assert.assertEquals;\r\n\r\npublic class TestScope {\r\n  @Test\r\n  public void testPlasmaScope() throws WeaponException {\r\n    PlasmaCannon scope = new PlasmaCannon();\r\n    Scope stable = new Scope(scope);\r\n    assertEquals(87, stable.fire(10));\r\n  }\r\n  @Test\r\n  public void testChainGunScope() throws WeaponException{\r\n    ChainGun chain = new ChainGun();\r\n    Scope scope = new Scope(chain);\r\n    assertEquals(27, scope.fire(10));\r\n  }\r\n  @Test\r\n  public void testPistolScope() throws WeaponException{\r\n    Pistol pistol = new Pistol();\r\n    Scope scope = new Scope(pistol);\r\n    assertEquals(18, scope.fire(10));\r\n  }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/weapon/TestScope.java b/src/test/java/weapon/TestScope.java
+--- a/src/test/java/weapon/TestScope.java	(revision 51abe6a4bcf436ef9438d42e085cf7ad689a124a)
++++ b/src/test/java/weapon/TestScope.java	(date 1729555507424)
+@@ -10,13 +10,13 @@
+   public void testPlasmaScope() throws WeaponException {
+     PlasmaCannon scope = new PlasmaCannon();
+     Scope stable = new Scope(scope);
+-    assertEquals(87, stable.fire(10));
++    assertEquals(90, stable.fire(10));
+   }
+   @Test
+   public void testChainGunScope() throws WeaponException{
+     ChainGun chain = new ChainGun();
+     Scope scope = new Scope(chain);
+-    assertEquals(27, scope.fire(10));
++    assertEquals(3, scope.fire(10));
+   }
+   @Test
+   public void testPistolScope() throws WeaponException{
