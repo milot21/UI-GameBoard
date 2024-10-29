@@ -100,12 +100,26 @@ public class Environment {
     return null;
   }
 
-  public double getDistance(int row1, int col1, int row2, int col2) {
-    return 0;
+  public double getDistance(int row1, int col1, int row2, int col2) throws EnvironmentException {
+    if (row1 < 0 || row2 < 0 || col1 < 0 || col2 < 0) {
+      throw new EnvironmentException("Position can't be negative");
+    }
+    double xDistance = Math.abs(col1 - col2) * 5;
+    double yDistance = Math.abs(row1 - row2) * 5;
+    return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
   }
 
   public double getDistance(LifeForm lifeform1, LifeForm lifeform2) {
-    return 0;
+    double xDistance = Math.abs(lifeform1.getCol() - lifeform2.getCol()) * 5;
+    double yDistance = Math.abs(lifeform1.getRow() - lifeform2.getRow()) * 5;
+    return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
   }
 
+  public void clearLifeforms() {
+    for (int i = 0; i < cells.length; i++) {
+      for (int j = 0; j < cells[i].length; j++) {
+        cells[i][j] = null;
+      }
+    }
+  }
 }

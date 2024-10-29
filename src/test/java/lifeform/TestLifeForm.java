@@ -2,6 +2,8 @@ package lifeform;
 
 import static org.junit.Assert.assertEquals;
 
+import environment.Environment;
+import exceptions.EnvironmentException;
 import exceptions.WeaponException;
 import gameplay.SimpleTimer;
 import gameplay.TimerObserver;
@@ -15,6 +17,41 @@ import weapon.Weapon;
  * Tests the functionality provided by the LifeForm class
  */
 public class TestLifeForm {
+
+  @Test
+  public void testGetLifeformDistance() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(3, 3);
+    e.clearLifeforms();
+    MockLifeForm l1 = new MockLifeForm("Bob", 5);
+    MockLifeForm l2 = new MockLifeForm("Frank", 5);
+    MockLifeForm l3 = new MockLifeForm("John", 5);
+    e.addLifeForm(l1, 0, 0);
+    e.addLifeForm(l2, 0, 2);
+    e.addLifeForm(l3, 2, 2);
+    l1.setLocation(0, 0);
+    l2.setLocation(0, 2);
+    l3.setLocation(2, 2);
+    assertEquals(10.0, e.getDistance(l1, l2), 0.1);
+    assertEquals(10.0, e.getDistance(l2, l3), 0.1);
+    assertEquals(14.1, e.getDistance(l1, l3), 0.1);
+  }
+
+  @Test
+  public void testGetPointDistance() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(3, 3);
+    e.clearLifeforms();
+    assertEquals(10.0, e.getDistance(0, 0, 0, 2), 0.1);
+    assertEquals(14.1, e.getDistance(0, 0, 2, 2), 0.1);
+  }
+
+  @Test(expected = EnvironmentException.class)
+  public void testGetPointDistance2() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(3, 3);
+    e.clearLifeforms();
+    assertEquals(10.0, e.getDistance(-1, 0, 0, 2), 0.1);
+    assertEquals(14.1, e.getDistance(0, 0, -2, 2), 0.1);
+  }
+
   /**
    * When a LifeForm is created, it should know its name and how
    * many life points it has.
