@@ -57,6 +57,9 @@ public class TestCell {
     assertFalse(failure);
   }
 
+
+
+
   /**
    * At initialization, the Cell should be empty and not contain a
    * LifeForm.

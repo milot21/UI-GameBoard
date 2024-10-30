@@ -30,6 +30,11 @@ public class Environment {
 
   private Environment(int rows, int cols) {
     cells = new Cell[rows][cols];
+    for (int i = 0; i < rows; i++) {
+      for (int j = 0; j < cols; j++) {
+        cells[i][j] = new Cell();
+      }
+    }
   }
 
 
@@ -171,16 +176,5 @@ public class Environment {
     double xDistance = Math.abs(lifeform1.getCol() - lifeform2.getCol()) * 5;
     double yDistance = Math.abs(lifeform1.getRow() - lifeform2.getRow()) * 5;
     return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
-  }
-
-  /**
-   *
-   */
-  public void clearLifeforms() {
-    for (int i = 0; i < cells.length; i++) {
-      for (int j = 0; j < cells[i].length; j++) {
-        cells[i][j] = null;
-      }
-    }
   }
 }
