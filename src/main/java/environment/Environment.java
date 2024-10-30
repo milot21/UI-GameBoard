@@ -14,14 +14,14 @@ public class Environment {
    * @param rows
    * @throws EnvironmentException
    */
-  public static Environment getEnvironment(int rows, int cols) throws EnvironmentException{
+  public static Environment getEnvironment(int rows, int cols) throws EnvironmentException {
     if (rows <= 0 || cols <= 0) {
       throw new EnvironmentException("Environment can't be negative.");
     }
     if (e == null) {
       synchronized (Environment.class) {
         if (e == null) {
-          e = new Environment(rows,cols);
+          e = new Environment(rows, cols);
         }
       }
     }
@@ -30,11 +30,17 @@ public class Environment {
 
   private Environment(int rows, int cols) {
     cells = new Cell[rows][cols];
+    for (int i = 0; i < rows; i++) {
+      for (int j = 0; j < cols; j++) {
+        cells[i][j] = new Cell();
+      }
+    }
   }
 
 
   /**
    * Will return a LifeForm
+   *
    * @param row
    * @param col
    * @return
@@ -46,8 +52,21 @@ public class Environment {
     return cells[row][col].getLifeForm();
   }
 
+  /**
+   * clears the lifeForms out the board
+   * clears the weapons off the board
+   */
+
   public void clearBoard() {
-    e = null;
+    for (int row = 0; row < e.getNumRows(); row++) {
+      for (int col = 0; col < e.getNumCols(); col++) {
+        removeLifeForm(row, col);
+        Weapon[] weaponsInCell = getWeapons(row, col);
+        for (Weapon weapon : weaponsInCell) {
+          removeWeapon(weapon, row, col);
+        }
+      }
+    }
   }
 
   /**
@@ -71,8 +90,8 @@ public class Environment {
   /**
    * Removes a LifeForm from a cell
    *
-   * @param row
-   * @param col
+   * @param row rows that lifeform is in
+   * @param col column
    */
   public void removeLifeForm(int row, int col) {
     if (cells[row][col] != null) {
@@ -81,25 +100,63 @@ public class Environment {
   }
 
   public boolean addWeapon(Weapon weapon, int row, int col) {
-    return false;
+    return cells[row][col].addWeapon(weapon);
   }
 
+  /**
+   * Removes a weapon
+   * @param weapon
+   * @param row
+   * @param col
+   * @return
+   */
   public Weapon removeWeapon(Weapon weapon, int row, int col) {
-    return null;
+    if (cells[row][col] == null) {
+      return null;
+    }
+    return cells[row][col].removeWeapon(weapon);
   }
 
   public int getNumCols() {
-    return 0;
+    return cells[0].length;
   }
 
   public int getNumRows() {
-    return 0;
+    return cells.length;
   }
 
+  /**
+   * Returns weapon in a certain cell
+   * @param row
+   * @param col
+   * @return
+   */
   public Weapon[] getWeapons(int row, int col) {
-    return null;
+    if (cells[row][col] == null) {
+      return new Weapon[0];
+    }
+
+    Weapon weapon1 = cells[row][col].getWeapon1();
+    Weapon weapon2 = cells[row][col].getWeapon2();
+    if (weapon1 != null && weapon2 != null) {
+      return new Weapon[]{weapon1, weapon2};
+    } else if (weapon1 != null) {
+      return new Weapon[]{weapon1};
+    } else if (weapon2 != null) {
+      return new Weapon[]{weapon2};
+    }
+    return new Weapon[0];
   }
 
+  /**
+   * Calculates the distance between two cells
+   * @param row1
+   * @param col1
+   * @param row2
+   * @param col2
+   * @return
+   * @throws EnvironmentException
+   */
   public double getDistance(int row1, int col1, int row2, int col2) throws EnvironmentException {
     if (row1 < 0 || row2 < 0 || col1 < 0 || col2 < 0) {
       throw new EnvironmentException("Position can't be negative");
@@ -109,17 +166,15 @@ public class Environment {
     return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
   }
 
+  /**
+   * Calculates distance between two lifeforms
+   * @param lifeform1
+   * @param lifeform2
+   * @return
+   */
   public double getDistance(LifeForm lifeform1, LifeForm lifeform2) {
     double xDistance = Math.abs(lifeform1.getCol() - lifeform2.getCol()) * 5;
     double yDistance = Math.abs(lifeform1.getRow() - lifeform2.getRow()) * 5;
     return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
-  }
-
-  public void clearLifeforms() {
-    for (int i = 0; i < cells.length; i++) {
-      for (int j = 0; j < cells[i].length; j++) {
-        cells[i][j] = null;
-      }
-    }
   }
 }

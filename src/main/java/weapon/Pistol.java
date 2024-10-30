@@ -30,7 +30,8 @@ public class Pistol extends GenericWeapon {
       return 0;
     }
     if (currentAmmo > 0 && distance <= getMaxRange()) {
-      double damagefloat = (double)(this.getMaxRange() - distance + 10) / (double)this.getMaxRange();
+      double damagefloat = (double)(this.getMaxRange() - distance + 10)
+              / (double)this.getMaxRange();
       int damage = (int)((double)this.baseDamage * damagefloat);
       currentAmmo--;
       return Math.max(damage, 0);
