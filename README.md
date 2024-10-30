@@ -20,7 +20,8 @@ Once in person and once online each week
 
 We will look at the lab requirements and decide during a meeting who will do what. Each member can decide what they prefer to work on. We will each volunteer to do certain tasks, and try to balance it out so we have an equal amount of total work.
 
-**What will you do if one or more team members are not doing their share of the work?**\n
+**What will you do if one or more team members are not doing their share of the work?**
+
 Everybody should stay on the same page and communicate with the team. If one member is behind on the work, we will check in with them and try to get them back on track. If someone does not complete their part of the work, 20% should be taken off of their grade.
 
 
