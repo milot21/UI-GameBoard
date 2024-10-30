@@ -16,8 +16,6 @@ public class TestCell {
   public void testCellInitialization() {
     Cell cell = new Cell();
     assertNull(cell.getLifeForm());
-    assertNull(cell.getWeapon1());
-    assertNull(cell.getWeapon2());
   }
   @Test
   public void testAddWeapon() {

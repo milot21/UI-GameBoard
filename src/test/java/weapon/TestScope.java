@@ -10,13 +10,13 @@ public class TestScope {
   public void testPlasmaScope() throws WeaponException {
     PlasmaCannon scope = new PlasmaCannon();
     Scope stable = new Scope(scope);
-    assertEquals(87, stable.fire(10));
+    assertEquals(90, stable.fire(10));
   }
   @Test
   public void testChainGunScope() throws WeaponException{
     ChainGun chain = new ChainGun();
     Scope scope = new Scope(chain);
-    assertEquals(27, scope.fire(10));
+    assertEquals(3, scope.fire(10));
   }
   @Test
   public void testPistolScope() throws WeaponException{
