@@ -1,7 +1,7 @@
-# Lab 4 Description
+# Lab 6 Description
 
-Changed Environment to singleton, lifeforms and weapons can move, and range is calculated
+*desc*
 
 # Contract / Roles / Meeting Log
 
-https://docs.google.com/document/d/1CNMVYCggs6WYbrvCBfsaZzswcqnRof1nLPKizEvHsgE/edit?tab=t.0
+https://docs.google.com/document/d/1abmNawf3yOrtEsA9QotiqMuOeEAJZ790sgQCng01k2w/edit?tab=t.0
