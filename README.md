@@ -27,4 +27,10 @@ Everybody should stay on the same page and communicate with the team. If one mem
 
 # Meeting Log
 
+**Lab 5**
+
+https://docs.google.com/document/d/1CNMVYCggs6WYbrvCBfsaZzswcqnRof1nLPKizEvHsgE/edit?tab=t.0
+
+**Lab 6**
+
 https://docs.google.com/document/d/1abmNawf3yOrtEsA9QotiqMuOeEAJZ790sgQCng01k2w/edit?tab=t.0
