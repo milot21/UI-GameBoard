@@ -3,11 +3,22 @@ package environment;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
+import java.util.List;
+import java.util.ArrayList;
+
+
 /**
  * A Cell that can hold a LifeForm
  */
 public class Cell {
   LifeForm entity;
+  int count;
+  List<Weapon> myWeapon;
+
+
+  public Cell() {
+    myWeapon = new ArrayList<>(2);
+  }
 
   /**
    * @return the LifeForm in this Cell.
@@ -36,23 +47,46 @@ public class Cell {
     this.entity = null;
   }
 
+  /**
+   * If weapon 1 and 2 are empty
+   *
+   * @param weapon
+   * @return
+   */
   public boolean addWeapon(Weapon weapon) {
+
+    if (myWeapon.size() < 2 && !myWeapon.contains(weapon)) {
+      myWeapon.add(weapon);
+      count++;
+      return true;
+    }
     return false;
   }
 
+  /**
+   * Removes a weapon
+   * @param weapon
+   * @return
+   */
   public Weapon removeWeapon(Weapon weapon) {
+    if (myWeapon.contains(weapon)) {
+      myWeapon.remove(weapon);
+      count--;
+      return weapon;
+
+    }
     return null;
   }
 
   public Weapon getWeapon1() {
-    return null;
+    return myWeapon.get(0);
   }
 
   public Weapon getWeapon2() {
-    return null;
+    return myWeapon.get(1);
   }
 
   public int getWeaponsCount() {
-    return 0;
+    return count;
   }
 }

@@ -145,8 +145,13 @@ public abstract class LifeForm {
     return row;
   }
 
+  /**
+   * Sets a lifeforms location in the environment
+   * @param col
+   * @param row
+   */
   public void setLocation(int col, int row) {
-    if((row > -1) && (col > -1)) {
+    if ((row > -1) && (col > -1)) {
       this.col = col;
       this.row = row;
     }

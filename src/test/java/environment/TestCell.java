@@ -6,11 +6,57 @@ import lifeform.LifeForm;
 
 import lifeform.MockLifeForm;
 import org.junit.Test;
+import weapon.MockWeapon;
 
 /**
  * The test cases for the cell class
  */
 public class TestCell {
+  @Test
+  public void testCellInitialization() {
+    Cell cell = new Cell();
+    assertNull(cell.getLifeForm());
+    assertNull(cell.getWeapon1());
+    assertNull(cell.getWeapon2());
+  }
+  @Test
+  public void testAddWeapon() {
+    MockWeapon weapon1 = new MockWeapon();
+    MockWeapon weapon2 = new MockWeapon();
+    Cell cell = new Cell();
+    boolean success = cell.addWeapon(weapon1);
+    assertTrue(success);
+    boolean fail = cell.addWeapon(weapon1);
+    assertFalse(fail);
+    boolean success2 = cell.addWeapon(weapon2);
+    assertTrue(success2);
+    boolean fail2 = cell.addWeapon(weapon2);
+    assertFalse(fail2);
+  }
+  @Test
+  public void testRemoveWeapon(){
+    MockWeapon weapon1 = new MockWeapon();
+    MockWeapon weapon2 = new MockWeapon();
+    Cell cell = new Cell();
+    cell.addWeapon(weapon1);
+    cell.addWeapon(weapon2);
+    assertEquals(weapon1, cell.getWeapon1());
+    assertEquals(weapon2, cell.getWeapon2());
+  }
+  @Test
+  public void testCellIsFull(){
+    Cell cell = new Cell();
+    MockWeapon weapon1 = new MockWeapon();
+    MockWeapon weapon2 = new MockWeapon();
+    MockWeapon weapon3 = new MockWeapon();
+    boolean success = cell.addWeapon(weapon1);
+    assertTrue(success);
+    boolean success2 = cell.addWeapon(weapon2);
+    assertTrue(success2);
+    boolean failure = cell.addWeapon(weapon3);
+    assertFalse(failure);
+  }
+
   /**
    * At initialization, the Cell should be empty and not contain a
    * LifeForm.
@@ -67,10 +113,5 @@ public class TestCell {
     assertEquals(bob, cell.getLifeForm());
     cell.removeLifeForm();
     assertNull(cell.getLifeForm());
-  }
-
-  @Test
-  public void testInitializationNewCell() {
-
   }
 }
