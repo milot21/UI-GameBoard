@@ -84,8 +84,8 @@ public class Environment {
   /**
    * Removes a LifeForm from a cell
    *
-   * @param row
-   * @param col
+   * @param row rows that lifeform is in
+   * @param col column
    */
   public void removeLifeForm(int row, int col) {
     if (cells[row][col] != null) {
