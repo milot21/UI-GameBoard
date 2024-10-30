@@ -25,6 +25,6 @@ We will look at the lab requirements and decide during a meeting who will do wha
 Everybody should stay on the same page and communicate with the team. If one member is behind on the work, we will check in with them and try to get them back on track. If someone does not complete their part of the work, 20% should be taken off of their grade.
 
 
-#Meeting Log
+# Meeting Log
 
 https://docs.google.com/document/d/1abmNawf3yOrtEsA9QotiqMuOeEAJZ790sgQCng01k2w/edit?tab=t.0
