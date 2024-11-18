@@ -79,11 +79,19 @@ public class Cell {
   }
 
   public Weapon getWeapon1() {
-    return myWeapon.get(0);
+    if (myWeapon.size() >= 1) {
+      return myWeapon.get(0);
+    } else {
+      return null;
+    }
   }
 
   public Weapon getWeapon2() {
-    return myWeapon.get(1);
+    if (myWeapon.size() >= 2) {
+      return myWeapon.get(1);
+    } else {
+      return null;
+    }
   }
 
   public int getWeaponsCount() {

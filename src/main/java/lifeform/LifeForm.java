@@ -150,7 +150,7 @@ public abstract class LifeForm {
    * @param col
    * @param row
    */
-  public void setLocation(int col, int row) {
+  public void setLocation(int row, int col) {
     if ((row > -1) && (col > -1)) {
       this.col = col;
       this.row = row;
