@@ -4,9 +4,13 @@ import exceptions.EnvironmentException;
 import lifeform.LifeForm;
 import weapon.Weapon;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Environment {
   Cell[][] cells;
   private static Environment e;
+  private List<EnvironmentObserver> obs = new ArrayList<>();
 
   /***
    * Singleton Milot
@@ -28,7 +32,7 @@ public class Environment {
     return e;
   }
 
-  private Environment(int rows, int cols) {
+  public Environment(int rows, int cols) {
     cells = new Cell[rows][cols];
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < cols; j++) {
@@ -37,6 +41,24 @@ public class Environment {
     }
   }
 
+  public void addObserver(EnvironmentObserver o) {
+    obs.add(o);
+}
+
+  public void removeObserver(EnvironmentObserver o) {
+    obs.remove(o);
+  }
+
+  private void notifyObservers(int row, int col) {
+    for (EnvironmentObserver o : obs) {
+      o.updateCell(row, col);
+    }
+  }
+    private void notifyAllObserver() {
+      for (EnvironmentObserver o: obs) {
+        o.updateAll();
+      }
+    }
 
   /**
    * Will return a LifeForm
@@ -67,6 +89,7 @@ public class Environment {
         }
       }
     }
+    notifyAllObserver();
   }
 
   /**
@@ -81,11 +104,11 @@ public class Environment {
   public boolean addLifeForm(LifeForm entity, int row, int col) {
     if (cells[row][col] == null) {
       cells[row][col] = new Cell();
-      cells[row][col].addLifeForm(entity);
-      return true;
     }
-    return false;
+    notifyObservers(row, col);
+    return cells[row][col].addLifeForm(entity);
   }
+
 
   /**
    * Removes a LifeForm from a cell
@@ -97,6 +120,7 @@ public class Environment {
     if (cells[row][col] != null) {
       cells[row][col] = null;
     }
+    notifyObservers(row, col);
   }
 
   public boolean addWeapon(Weapon weapon, int row, int col) {
