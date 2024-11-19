@@ -1,7 +1,9 @@
 package lifeform;
 
+import environment.Environment;
 import exceptions.WeaponException;
 import weapon.Weapon;
+
 
 /**
  * Keeps track of the dinformation associated with a simple life form.
@@ -14,7 +16,10 @@ public abstract class LifeForm {
   protected Weapon weapon;
   protected int col = -1;
   protected int row = -1;
+  int speed = 0,
+          up = 1, left = 2, down = 3, right = 4, direction = 0;
 
+  Environment environment = new Environment(row, col);
   /**
    * Create an instance
    *
@@ -156,4 +161,43 @@ public abstract class LifeForm {
       this.row = row;
     }
   }
-}
+
+
+  public void moveUp(){
+    direction = 1;
+  }
+  public void moveDown(){
+    direction = 3;
+  }
+  public void moveLeft(){
+    direction = 2;
+  }
+  public void moveRight(){
+    direction = 4;
+  }
+
+  public void move(LifeForm entity) {
+    int directionX = this.getRow();
+    int directionY = this.getCol();
+
+
+    if(environment.moveIsLegal(entity,row,col))
+      environment.removeLifeForm(row, col);
+      switch (direction) {
+        case 1:
+          directionY -= speed;
+          break;
+        case 2:
+          directionX -= speed;
+          break;
+        case 3:
+          directionY += speed;
+          break;
+        case 4:
+          directionX += speed;
+
+      }
+    }
+
+  }
+
