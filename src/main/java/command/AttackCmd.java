@@ -3,7 +3,7 @@ package command;
 import exceptions.WeaponException;
 import lifeform.LifeForm;
 
-public class AttackCmd {
+public class AttackCmd implements Command {
   LifeForm lifeform;
   LifeForm opponent;
   int distance;

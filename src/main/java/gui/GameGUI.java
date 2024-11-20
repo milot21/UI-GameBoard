@@ -75,12 +75,13 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
           // Update cell info when a button is clicked
           updateCellInfoPanel(row, col);
           highlightSelectedCell(row, col); //highlights the selected cell
+          env.setLifeFormSelected(env.getLifeForm(row, col));
+          env.setCellSelected(row, col);
         }
       }
     }
 
   }
-
 
   private void highlightSelectedCell(int row, int col) {
     for (JButton[] cellButton : cellButtons) {

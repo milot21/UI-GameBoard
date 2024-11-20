@@ -11,6 +11,8 @@ public class Environment {
   Cell[][] cells;
   private static Environment e;
   private List<EnvironmentObserver> obs = new ArrayList<>();
+  private LifeForm lifeformSelected;
+  private Cell cellSelected;
 
   /***
    * Singleton Milot
@@ -203,5 +205,21 @@ public class Environment {
   }
   public boolean moveIsLegal(LifeForm entity, int row, int col) {
     return addLifeForm(entity, row, col) && row < cells.length && col <= getNumCols();
+  }
+
+  public void setLifeFormSelected(LifeForm l) {
+    lifeformSelected = l;
+  }
+
+  public LifeForm getLifeFormSelected() {
+    return lifeformSelected;
+  }
+
+  public void setCellSelected(int row, int col) {
+    cellSelected = cells[row][col];
+  }
+
+  public Cell getCellSelected() {
+    return cellSelected;
   }
 }
