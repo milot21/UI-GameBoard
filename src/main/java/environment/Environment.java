@@ -201,4 +201,7 @@ public class Environment {
     double yDistance = Math.abs(lifeform1.getRow() - lifeform2.getRow()) * 5;
     return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
   }
+  public boolean moveIsLegal(LifeForm entity, int row, int col) {
+    return addLifeForm(entity, row, col) && row < cells.length && col <= getNumCols();
+  }
 }

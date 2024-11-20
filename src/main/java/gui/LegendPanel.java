@@ -9,13 +9,17 @@ import lifeform.*;
 
 public class LegendPanel extends JPanel {
 
-  public LegendPanel() throws RecoveryRateException {
+  public LegendPanel() {
     IconFactory iconFactory = new IconFactory();
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
     // Add legend items
     add(createLegendItem("LifeForm: Human", iconFactory.getLifeFormIcon(new Human("Example", 100, 10))));
-    add(createLegendItem("LifeForm: Alien", iconFactory.getLifeFormIcon(new Alien("Example", 150))));
+    try {
+      add(createLegendItem("LifeForm: Alien", iconFactory.getLifeFormIcon(new Alien("Example", 150))));
+    } catch (RecoveryRateException e) {
+      throw new RuntimeException(e);
+    }
 
     add(createLegendItem("Plasma Cannon", iconFactory.getWeaponIcon(new PlasmaCannon())));
     add(createLegendItem("Chain Gun", iconFactory.getWeaponIcon(new ChainGun())));
