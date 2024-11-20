@@ -29,22 +29,6 @@ public class Remote extends JFrame {
 
     try {
 
-      env = Environment.getEnvironment(10, 10);
-      lf = env.getLifeFormSelected();
-
-      if (lf != null) {
-        turnNorth = new TurnNorthCmd(lf);
-        turnEast = new TurnEastCmd(lf);
-        turnSouth = new TurnSouthCmd(lf);
-        turnWest = new TurnWestCmd(lf);
-        reload = new ReloadCmd(lf.getWeapon());
-        pickup1 = new PickupWeapon1(lf, env.getCellSelected().getWeapon1());
-        pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2());
-        drop = new DropWeaponCmd(lf);
-        move = new MoveCmd(lf);
-        attack = new AttackCmd(lf, lf, (int) env.getDistance(lf, lf));
-      }
-
       JFrame frame = new JFrame("Game UI");
       frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
       frame.setSize(400, 400);
@@ -99,18 +83,23 @@ public class Remote extends JFrame {
           try {
             if (action.equals("North")) {
               turnNorth.execute();
+              System.out.println(lf.getDirection());
             }
             else if (action.equals("South")) {
               turnSouth.execute();
+              System.out.println(lf.getDirection());
             }
             else if (action.equals("East")) {
               turnEast.execute();
+              System.out.println(lf.getDirection());
             }
             else if (action.equals("West")) {
               turnWest.execute();
+              System.out.println(lf.getDirection());
             }
             else if (action.equals("Move")) {
               move.execute();
+              System.out.println(lf.getRow() + " " + lf.getCol());
             }
             else if (action.equals("Reload")) {
               reload.execute();
@@ -123,7 +112,7 @@ public class Remote extends JFrame {
             }
             else if (action.equals("Weapon 2")) {
               pickup2.execute();
-              System.out.println("!");
+              System.out.println(lf.toString());
             }
           } catch (WeaponException ex) {
             throw new RuntimeException(ex);
@@ -145,6 +134,24 @@ public class Remote extends JFrame {
       frame.setVisible(true);
     } catch (Exception e) {
       e.printStackTrace();
+    }
+  }
+
+  public void updateSelection() throws EnvironmentException {
+    env = Environment.getEnvironment(10, 10);
+    lf = env.getLifeFormSelected();
+
+    if (lf != null) {
+      turnNorth = new TurnNorthCmd(lf);
+      turnEast = new TurnEastCmd(lf);
+      turnSouth = new TurnSouthCmd(lf);
+      turnWest = new TurnWestCmd(lf);
+      reload = new ReloadCmd(lf.getWeapon());
+      pickup1 = new PickupWeapon1(lf, env.getCellSelected().getWeapon1());
+      pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2());
+      drop = new DropWeaponCmd(lf);
+      move = new MoveCmd(lf);
+      attack = new AttackCmd(lf, lf, (int) env.getDistance(lf, lf));
     }
   }
 

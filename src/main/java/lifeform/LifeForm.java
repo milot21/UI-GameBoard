@@ -1,6 +1,7 @@
 package lifeform;
 
 import environment.Environment;
+import exceptions.EnvironmentException;
 import exceptions.WeaponException;
 import weapon.Weapon;
 
@@ -16,17 +17,17 @@ public abstract class LifeForm {
   protected Weapon weapon;
   protected int col = 1;
   protected int row = 1;
-  int speed = 0,
-          up = 1, left = 2, down = 3, right = 4, direction = 0;
+  int speed = 0, up = 1, left = 2, down = 3, right = 4, direction = 0;
 
-  Environment environment = new Environment(row, col);
+  Environment environment = Environment.getEnvironment(row, col);
+
   /**
    * Create an instance
    *
    * @param name   the name of the life form
    * @param points the current starting life points of the life form
    */
-  public LifeForm(String name, int points) {
+  public LifeForm(String name, int points) throws EnvironmentException {
     myName = name;
     currentLifePoints = points;
   }
@@ -36,7 +37,7 @@ public abstract class LifeForm {
    * @param points
    * @param attack
    */
-  public LifeForm(String name, int points, int attack) {
+  public LifeForm(String name, int points, int attack) throws EnvironmentException {
     myName = name;
     currentLifePoints = points;
     attackStrength = attack;
@@ -152,6 +153,7 @@ public abstract class LifeForm {
 
   /**
    * Sets a lifeforms location in the environment
+   *
    * @param col
    * @param row
    */
@@ -166,42 +168,52 @@ public abstract class LifeForm {
     return weapon;
   }
 
+  public int getDirection() {
+    return direction;
+  }
 
-  public void moveUp(){
+  public void moveUp() {
     direction = 1;
   }
-  public void moveDown(){
+
+  public void moveDown() {
     direction = 3;
   }
-  public void moveLeft(){
+
+  public void moveLeft() {
     direction = 2;
   }
-  public void moveRight(){
+
+  public void moveRight() {
     direction = 4;
   }
 
   public void move(LifeForm entity) {
-    int directionX = this.getRow();
-    int directionY = this.getCol();
+    int directionY = this.getRow();
+    int directionX = this.getCol();
 
 
-    if(environment.moveIsLegal(entity,row,col))
-      environment.removeLifeForm(row, col);
-      switch (direction) {
-        case 1:
-          directionY -= speed;
-          break;
-        case 2:
-          directionX -= speed;
-          break;
-        case 3:
-          directionY += speed;
-          break;
-        case 4:
-          directionX += speed;
+    environment.removeLifeForm(row, col);
+    switch (direction) {
+      case 1:
+        directionY -= speed;
+        System.out.println("Moving North");
+        break;
+      case 2:
+        directionX -= speed;
+        System.out.println("Moving West");
+        break;
+      case 3:
+        directionY += speed;
+        System.out.println("Moving South");
+        break;
+      case 4:
+        directionX += speed;
+        System.out.println("Moving East");
 
-      }
     }
+    environment.addLifeForm(entity, directionY, directionX);
+    entity.setLocation(directionY, directionX);
 
   }
-
+}
