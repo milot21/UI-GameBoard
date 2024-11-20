@@ -16,6 +16,7 @@ uiDesigner.xml
 jarRepositories.xml
 gradle.xml
 compiler.xml
+misc.xml
 
 
 #Gradle
