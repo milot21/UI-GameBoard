@@ -7,6 +7,7 @@ import java.awt.image.BufferedImage;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import command.Remote;
 import environment.*;
 import lifeform.*;
 import recovery.*;
@@ -34,6 +35,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     try {
       initializeEnvironment();
       initializePanels();
+      initializeRemote();
       populateData();
       setVisible(true);
     } catch (EnvironmentException e) {
@@ -57,6 +59,14 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     } catch (EnvironmentException e) {
       l.log(Level.SEVERE, "Environment initialization failed", e);
     }
+  }
+  private void initializeRemote() {
+    // Create the Remote UI as a panel
+    Remote remote = new Remote();
+    remote.setPreferredSize(new Dimension(400, 400));
+
+    // Add Remote to the south of the GameGUI
+    add(remote.getContentPane(), BorderLayout.SOUTH);
   }
 
   @Override
