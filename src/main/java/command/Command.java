@@ -1,5 +1,7 @@
 package command;
 
+import exceptions.WeaponException;
+
 public interface Command {
-  public void execute();
+  public void execute() throws WeaponException;
 }

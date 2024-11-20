@@ -162,6 +162,10 @@ public abstract class LifeForm {
     }
   }
 
+  public Weapon getWeapon() {
+    return weapon;
+  }
+
 
   public void moveUp(){
     direction = 1;

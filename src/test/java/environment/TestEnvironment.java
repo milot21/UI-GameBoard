@@ -18,20 +18,20 @@ public class TestEnvironment {
 
   @Test
   public void testInitializeSingletonEnvironment() throws EnvironmentException, RecoveryRateException {
-    Environment e = Environment.getEnvironment(10,10);
-    Environment e2 = Environment.getEnvironment(5,5);
-//    Human Milot = new Human("Milot", 100, 40);
-//    //assertEquals(100, e.getNumCols());
-//    e.addLifeForm(Milot, 9, 9);
-//
-//    assertEquals(e.getLifeForm(9,9), Milot);
-//    Alien alien = new Alien("Buzz", 100);
-//    e.addLifeForm(alien, 1,1);
-//    assertEquals(e.getLifeForm(1,1), alien);
-//    e.clearBoard();
-//    assertEquals(e.getLifeForm(1,1), null );
-    assertEquals(e.getNumCols(), 10);
-    assertEquals(e.getNumRows(), 10);
+    Environment e = Environment.getEnvironment(100,100);
+
+    Human milot = new Human("Milot", 100, 40);
+    assertEquals(100, e.getNumCols());
+    e.addLifeForm(milot, 9, 9);
+
+    //assertEquals(milot, e.getLifeForm(9,9));
+    Alien alien = new Alien("Buzz", 100);
+    e.addLifeForm(alien, 1,1);
+    assertEquals(alien, e.getLifeForm(1,1));
+    e.clearBoard();
+    assertNull(e.getLifeForm(1,1) );
+    assertEquals(100, e.getNumCols());
+    assertEquals(100, e.getNumRows());
   }
   @Test
   public void testAddWeapon() throws EnvironmentException{
@@ -39,10 +39,10 @@ public class TestEnvironment {
     Weapon PC = new PlasmaCannon();
     Weapon CG = new ChainGun();
 
-//    boolean addPC = e.addWeapon(PC,2,2);
-//    assertTrue("weapon at location (2,2)", addPC);
-//    boolean addCG = e.addWeapon(CG, 2,2);
-//    assertTrue("weapon CG at location 2,2", addCG);
+    boolean addPC = e.addWeapon(PC,2,2);
+    assertTrue("weapon at location (2,2)", addPC);
+    boolean addCG = e.addWeapon(CG, 2,2);
+    assertTrue("weapon CG at location 2,2", addCG);
   }
 
   @Test
