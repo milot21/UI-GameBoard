@@ -1,5 +1,6 @@
 package lifeform;
 
+import exceptions.EnvironmentException;
 import exceptions.RecoveryRateException;
 import gameplay.SimpleTimer;
 import org.junit.Test;
@@ -11,20 +12,20 @@ import static org.junit.Assert.assertThrows;
 public class TestAlien {
 
   @Test
-  public void testAlienInitialization() throws RecoveryRateException {
+  public void testAlienInitialization() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40);
     assertEquals("alien", a.getName());
     assertEquals(40, a.getCurrentLifePoints());
   }
 
   @Test
-  public void testGetMaxLifePoints() throws RecoveryRateException {
+  public void testGetMaxLifePoints() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 60);
     assertEquals(60, a.getMaxLifePoints());
   }
 
   @Test
-  public void testAlienLinearRecovery() throws RecoveryRateException {
+  public void testAlienLinearRecovery() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40, new RecoveryLinear(5));
     a.takeHit(10);
     a.recover();
@@ -32,7 +33,7 @@ public class TestAlien {
   }
 
   @Test
-  public void testAlienAttackStrength() throws RecoveryRateException {
+  public void testAlienAttackStrength() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40);
     assertEquals(10, a.getAttackStrength());
     Alien b = new Alien("alienb", 40,
@@ -44,21 +45,21 @@ public class TestAlien {
   }
 
   @Test
-  public void testRecoveryRateInitialization() throws RecoveryRateException {
+  public void testRecoveryRateInitialization() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 2);
     assertEquals(2, a.getRecoveryRate());
   }
 
   @Test
-  public void testRecoveryRateZero() throws RecoveryRateException {
+  public void testRecoveryRateZero() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 0);
     assertEquals(0, a.getRecoveryRate());
   }
 
   @Test
-  public void testRecoveryRate3() throws RecoveryRateException {
+  public void testRecoveryRate3() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 3);
     a.takeHit(20);
@@ -80,7 +81,7 @@ public class TestAlien {
   }
 
   @Test
-  public void testRecoveryRate2() throws RecoveryRateException {
+  public void testRecoveryRate2() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 2);
     a.takeHit(10);
@@ -97,7 +98,7 @@ public class TestAlien {
   }
 
   @Test
-  public void testCombatRecoveryRate() throws RecoveryRateException {
+  public void testCombatRecoveryRate() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 2);
     a.takeHit(10);
@@ -119,7 +120,7 @@ public class TestAlien {
   }
 
   @Test
-  public void testRemoveTimeObserver() throws RecoveryRateException {
+  public void testRemoveTimeObserver() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), 1);
     a.takeHit(10);
@@ -133,7 +134,7 @@ public class TestAlien {
   }
 
   @Test(expected = RecoveryRateException.class)
-  public void testRecoveryRateException() throws RecoveryRateException {
+  public void testRecoveryRateException() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40,
             new RecoveryLinear(5), -2);
     throw new RecoveryRateException("Negative RecoveryRate");

@@ -21,7 +21,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   private Environment env;
   private final IconFactory iconFactory;
 
-  public GameGUI() {
+  public GameGUI() throws EnvironmentException {
     setTitle("Aliens vs Humans - Game Board");
     setSize(1000, 800);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -31,10 +31,19 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     setIconImage(icon.getImage());
 
     iconFactory = new IconFactory();
-    initializeEnvironment();
-    initializePanels();
-    populateData();
-    setVisible(true);
+    try {
+      initializeEnvironment();
+      initializePanels();
+      populateData();
+      setVisible(true);
+    } catch (EnvironmentException e) {
+      l.log(Level.SEVERE, "Critical failure initializing GameGUI", e);
+      JOptionPane.showMessageDialog(this, "Critical failure initializing the game environment. Exiting.", "Error", JOptionPane.ERROR_MESSAGE);
+      System.exit(1);
+    } catch (Exception e) {
+      l.log(Level.SEVERE, "Non-critical initialization error", e);
+      JOptionPane.showMessageDialog(this, "Some features may not work: " + e.getMessage(), "Warning", JOptionPane.WARNING_MESSAGE);
+    }
   }
 
   private void initializeEnvironment() {
@@ -93,7 +102,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   }
 
 
-  private void initializePanels() {
+  private void initializePanels() throws EnvironmentException {
     // Information panel on the left
     JPanel infoPanel = new JPanel(new BorderLayout());
     cellInfo = new JTextArea(15, 20);
@@ -158,7 +167,20 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
       p = new PowerBooster(new Stabilizer(p));
       env.addWeapon(p, 4, 4);
       updateCellDisplay(4, 4);
-    } catch (AttachmentException | RecoveryRateException e) {
+
+      // CELL(8,8)
+      Weapon pc = new PlasmaCannon();
+      env.addWeapon(pc,8,8);
+      updateCellDisplay(8,8);
+      // CELL(8,7)
+      Weapon pistol2 = new Pistol();
+      env.addWeapon(pistol2,8,7);
+      updateCellDisplay(8,7);
+      // CELL(8,9)
+      Weapon cg = new ChainGun();
+      env.addWeapon(cg,8,9);
+      updateCellDisplay(8,9);
+    } catch (AttachmentException | RecoveryRateException | EnvironmentException e) {
       l.log(Level.SEVERE, "Error during data population", e);
       JOptionPane.showMessageDialog(this,"Populating GameBoard Error: " +
           "Check recovery rate/ weapon attachment");
@@ -172,7 +194,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     JLayeredPane lp = new JLayeredPane();
     lp.setPreferredSize(new Dimension(50, 50));
 
-    // render LifeForm (Make changes when Acquiring weapons)
+    // render LifeForm (Make changes when Acquiring weapons works)
     LifeForm lifeForm = env.getLifeForm(row, col);
     if (lifeForm != null) {
       renderLifeForm(lifeForm, lp);
@@ -191,7 +213,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   }
 
   private void renderLifeForm(LifeForm lifeForm, JLayeredPane lp) {
-    JLabel lifeFormLabel = new JLabel(iconFactory.getLifeFormIcon(lifeForm));
+    JLabel lifeFormLabel = new JLabel(iconFactory.getLifeFormIcon(lifeForm.toString()));
     lifeFormLabel.setBounds(5, 5, 40, 40); // Position the LifeForm icon
     lp.add(lifeFormLabel, Integer.valueOf(1));
 
@@ -212,7 +234,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
 
   private void renderWeapons(Weapon[] weapons, JLayeredPane lp) {
     for (int i = 0; i < weapons.length; i++) {
-      JLabel weaponLabel = new JLabel(iconFactory.getWeaponIcon(weapons[i]));
+      JLabel weaponLabel = new JLabel(iconFactory.getWeaponIconWithAttachments(weapons[i]));
       int offsetX = 5 + (i * 25); // Spacing between weapons
       weaponLabel.setBounds(offsetX, 50, 20, 20); // Position near bottom
       lp.add(weaponLabel, Integer.valueOf(0));
@@ -273,6 +295,14 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   }
 
   public static void main(String[] args) {
-    SwingUtilities.invokeLater(GameGUI::new);
+    SwingUtilities.invokeLater(() -> {
+      try {
+        new GameGUI();
+      } catch (EnvironmentException e) {
+        Logger.getLogger(GameGUI.class.getName()).log(Level.SEVERE, "Failed to initialize GameGUI", e);
+        JOptionPane.showMessageDialog(null, "Failed to initialize the game: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+      }
+    });
+    //SwingUtilities.invokeLater(GameGUI::new);
   }
 }

@@ -1,6 +1,7 @@
 package lifeform;
 
 import environment.Environment;
+import exceptions.EnvironmentException;
 import exceptions.WeaponException;
 import weapon.Weapon;
 
@@ -14,19 +15,18 @@ public abstract class LifeForm {
   protected int currentLifePoints;
   protected int attackStrength;
   protected Weapon weapon;
-  protected int col = -1;
-  protected int row = -1;
-  int speed = 0,
-          up = 1, left = 2, down = 3, right = 4, direction = 0;
+  protected int col = 1;
+  protected int row = 1;
+  int speed = 0, up = 1, left = 2, down = 3, right = 4, direction = 0;
 
-  Environment environment = new Environment(row, col);
+  Environment environment = Environment.getEnvironment(row, col);
   /**
    * Create an instance
    *
    * @param name   the name of the life form
    * @param points the current starting life points of the life form
    */
-  public LifeForm(String name, int points) {
+  public LifeForm(String name, int points) throws EnvironmentException {
     myName = name;
     currentLifePoints = points;
   }
@@ -36,7 +36,7 @@ public abstract class LifeForm {
    * @param points
    * @param attack
    */
-  public LifeForm(String name, int points, int attack) {
+  public LifeForm(String name, int points, int attack) throws EnvironmentException {
     myName = name;
     currentLifePoints = points;
     attackStrength = attack;

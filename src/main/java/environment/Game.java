@@ -1,6 +1,6 @@
 package environment;
 
-import java.awt.event.KeyAdapter;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -8,13 +8,13 @@ import javax.swing.JFrame;
 
 
 public class Game extends JFrame implements KeyListener {
-
+  int up = 1, left = 2, down = 3, right = 4, direction = 0;
   public Game() {
     super("Game");
     addKeyListener(this);
     while(true) {
       try{
-        if(direction == up) {
+        if (direction == up) {
 
         }
       }

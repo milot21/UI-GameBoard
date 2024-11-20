@@ -1,5 +1,6 @@
 package lifeform;
 
+import exceptions.EnvironmentException;
 import exceptions.RecoveryRateException;
 import gameplay.SimpleTimer;
 import gameplay.TimerObserver;
@@ -19,7 +20,7 @@ public class Alien extends LifeForm implements TimerObserver {
    * @param maxLifePoints
    * @throws RecoveryRateException
    */
-  public Alien(String name, int maxLifePoints) throws RecoveryRateException {
+  public Alien(String name, int maxLifePoints) throws RecoveryRateException, EnvironmentException {
     super(name, maxLifePoints);
     this.maxLifePoints = maxLifePoints;
     attackStrength = 10;
@@ -34,7 +35,7 @@ public class Alien extends LifeForm implements TimerObserver {
    * @throws RecoveryRateException
    */
   public Alien(String name, int maxLifePoints, RecoveryBehavior behavior)
-          throws RecoveryRateException {
+      throws RecoveryRateException, EnvironmentException {
     super(name, maxLifePoints);
     this.maxLifePoints = maxLifePoints;
     recoveryBehavior = behavior;
@@ -49,7 +50,7 @@ public class Alien extends LifeForm implements TimerObserver {
    * @throws RecoveryRateException
    */
   public Alien(String name, int maxLifePoints, RecoveryBehavior behavior,
-               int recoveryRate) throws RecoveryRateException {
+               int recoveryRate) throws RecoveryRateException, EnvironmentException {
     super(name, maxLifePoints);
     this.maxLifePoints = maxLifePoints;
     recoveryBehavior = behavior;
@@ -81,5 +82,9 @@ public class Alien extends LifeForm implements TimerObserver {
     if ((recoveryRate != 0) && (time % recoveryRate == 0)) {
       this.recover();
     }
+  }
+  @Override
+  public String toString() {
+    return "Alien";
   }
 }

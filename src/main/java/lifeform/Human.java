@@ -1,5 +1,7 @@
 package lifeform;
 
+import exceptions.EnvironmentException;
+
 public class Human extends LifeForm {
   private int armorPoints;
 
@@ -10,7 +12,7 @@ public class Human extends LifeForm {
    * @param lifepoints
    * @param armor
    */
-  public Human(String name, int lifepoints, int armor) {
+  public Human(String name, int lifepoints, int armor) throws EnvironmentException {
     super(name, lifepoints, armor);
     attackStrength = 5;
     if (armor < 0) {
@@ -49,5 +51,9 @@ public class Human extends LifeForm {
     } else {
       armorPoints = points;
     }
+  }
+  @Override
+  public String toString() {
+    return "Human";
   }
 }
