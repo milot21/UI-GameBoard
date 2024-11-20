@@ -11,10 +11,14 @@
 .idea/
 *.iml
 workspace.xml
+vcs.xml
+uiDesigner.xml
+jarRepositories.xml
+gradle.xml
+compiler.xml
+
 
 #Gradle
 .gradle/
 build/
 
-#System files
-*.log
