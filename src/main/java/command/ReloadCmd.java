@@ -9,5 +9,6 @@ public class ReloadCmd implements Command {
   }
   public void execute() {
     weapon.reload();
+    System.out.println("Weapon:"+ weapon.toString()+"Reloaded,"+weapon.getCurrentAmmo()+"/"+weapon.getMaxAmmo());
   }
 }

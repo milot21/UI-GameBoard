@@ -1,6 +1,6 @@
 package command;
 
-import environment.Cell;
+
 import environment.Environment;
 import exceptions.EnvironmentException;
 import exceptions.WeaponException;
@@ -14,6 +14,8 @@ import java.awt.event.ActionListener;
 public class Remote extends JFrame {
   Environment env;
   LifeForm lf;
+
+
   Command turnNorth;
   Command turnEast;
   Command turnSouth;
@@ -113,6 +115,10 @@ public class Remote extends JFrame {
             else if (action.equals("Weapon 2")) {
               pickup2.execute();
               System.out.println(lf.toString());
+            } else if(action.equals("Attack")) {
+              if (attack != null){
+                attack.execute();
+              } else { System.out.println("Attack Failed: Opponent outof range");}
             }
           } catch (WeaponException ex) {
             throw new RuntimeException(ex);
@@ -151,7 +157,14 @@ public class Remote extends JFrame {
       pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2(), env);
       drop = lf.hasWeapon() ? new DropWeaponCmd(lf) : null;
       move = new MoveCmd(lf);
-      attack = new AttackCmd(lf, lf, (int) env.getDistance(lf, lf));
+      //attack = new AttackCmd(lf, , env);
+      LifeForm opponent = lf.findOpponent(lf);
+      if (opponent != null) {
+        int distance = (int) env.getDistance(lf, opponent);
+        attack = new AttackCmd(lf,  distance, env);
+      } else {
+        attack = null; // No opponent to attack
+      }
     }
   }
 

@@ -17,7 +17,7 @@ public abstract class LifeForm {
   protected Weapon weapon;
   protected int col = 1;
   protected int row = 1;
-  int speed = 0, direction = 0;
+  int speed = 0, direction = 1;
 
   Environment env = Environment.getEnvironment(row, col);
 
@@ -67,7 +67,15 @@ public abstract class LifeForm {
     if (damage >= currentLifePoints) {
       currentLifePoints = 0;
     } else {
-      currentLifePoints = currentLifePoints - damage;
+      currentLifePoints -= damage;
+    }
+    System.out.println(getName()+" took "+damage+" damage. Remaining health: "+currentLifePoints);
+
+    try {
+      Environment.getEnvironment(10, 10).notifyObservers(getRow(), getCol());
+      System.out.println("Observers notified for (" + getRow() + ", " + getCol() + ")");
+    } catch (EnvironmentException e) {
+      e.printStackTrace();
     }
   }
 
@@ -88,20 +96,29 @@ public abstract class LifeForm {
    */
   public void attack(LifeForm opponent, int distance) throws WeaponException {
     if (this.getCurrentLifePoints() == 0) {
-      opponent.takeHit(0);
+      System.out.println(this.getName() + " is dead and cannot attack.");
+      return;
+    }
+
+    int damage;
+
+    if (weapon == null && distance <= 5) {
+      damage = this.getAttackStrength();
+    } else if (weapon != null && weapon.getCurrentAmmo() > 0) {
+      damage = weapon.fire(distance);
+    } else if (weapon != null && weapon.getCurrentAmmo() == 0 && distance <= 5) {
+      damage = this.getAttackStrength();
     } else {
-      if ((weapon == null) && (distance <= 5)) {
-        opponent.takeHit(this.getAttackStrength());
-      } else {
-        if ((weapon != null) && (weapon.getCurrentAmmo() > 0)) {
-          int damage = weapon.fire(distance);
-          opponent.takeHit(damage);
-        } else {
-          if ((weapon != null) && (weapon.getCurrentAmmo() == 0) && (distance <= 5)) {
-            opponent.takeHit(this.getAttackStrength());
-          }
-        }
-      }
+      System.out.println("Attack failed: Target out of range or no ammo.");
+      return;
+    }
+    opponent.takeHit(damage);
+    System.out.println(this.getName() + " attacked " + opponent.getName() + " for " + getAttackStrength() + " damage.");
+
+    try {
+      Environment.getEnvironment(10, 10).notifyObservers(opponent.getRow(), opponent.getCol());
+    } catch (EnvironmentException e) {
+      throw new RuntimeException(e);
     }
   }
 
@@ -225,7 +242,6 @@ public abstract class LifeForm {
       System.out.println("Move failed:out of bounds");
       return;
     }
-    //env.notifyObservers(currentRow, currentCol);
 
     // Attempt to move the LifeForm in the environment
     env.removeLifeForm(currentRow, currentCol);
@@ -242,5 +258,43 @@ public abstract class LifeForm {
       env.addLifeForm(this, currentRow, currentCol);
     }
 
+  }
+  public LifeForm findOpponent(LifeForm lf) {
+    int row = lf.getRow();
+    int col = lf.getCol();
+
+    System.out.println("Finding opponent for " + lf.getName() + " at (" + row + ", " + col + ")");
+    boolean isHuman = lf instanceof Human;
+    int direction = lf.getDirection(); // Assuming directions: 1=North, 2=West, 3=South, 4=East
+
+    LifeForm target = null;
+
+    // Check only in the direction the LifeForm is facing
+    switch (direction) {
+      case 1: // North
+        target = env.getLifeForm(row - 1, col);
+        break;
+      case 3: // South
+        target = env.getLifeForm(row + 1, col);
+        break;
+      case 2: // West
+        target = env.getLifeForm(row, col - 1);
+        break;
+      case 4: // East
+        target = env.getLifeForm(row, col + 1);
+        break;
+      default:
+        System.out.println("Invalid direction.");
+        return null;
+    }
+
+    // Ensure the target is of the opposite type
+    if (target != null && isHuman != (target instanceof Human)) {
+      System.out.println("Opponent found in direction: " + target.getName());
+      return target;
+    }
+
+    System.out.println("No opponent found in direction.");
+    return null;
   }
 }

@@ -9,16 +9,16 @@ import java.util.List;
 
 public class Environment {
   Cell[][] cells;
-  private static Environment e;
-  private List<EnvironmentObserver> obs = new ArrayList<>();
+  private static volatile Environment e;
+  private final List<EnvironmentObserver> obs = new ArrayList<>();
   private LifeForm lifeformSelected;
   private Cell cellSelected;
 
   /***
    * Singleton Milot
-   * @param cols
-   * @param rows
-   * @throws EnvironmentException
+   * @param cols environment
+   * @param rows environment
+   * @throws EnvironmentException exception
    */
   public static Environment getEnvironment(int rows, int cols) throws EnvironmentException {
     if (rows <= 0 || cols <= 0) {
@@ -45,7 +45,7 @@ public class Environment {
 
   public void addObserver(EnvironmentObserver o) {
     obs.add(o);
-}
+  }
 
   public void removeObserver(EnvironmentObserver o) {
     obs.remove(o);
@@ -56,11 +56,12 @@ public class Environment {
       o.updateCell(row, col);
     }
   }
-    private void notifyAllObserver() {
-      for (EnvironmentObserver o: obs) {
-        o.updateAll();
-      }
+
+  private void notifyAllObserver() {
+    for (EnvironmentObserver o : obs) {
+      o.updateAll();
     }
+  }
 
   /**
    * Will return a LifeForm
@@ -106,7 +107,7 @@ public class Environment {
   public boolean addLifeForm(LifeForm entity, int row, int col) {
     boolean added = cells[row][col].addLifeForm(entity);
     if (added) {
-      System.out.println("added LifeForm at ("+row+","+col+")"); //show that it adds on terminal
+      System.out.println("added LifeForm at (" + row + "," + col + ")"); //show that it adds on terminal
       notifyObservers(row, col); // Notify observers of the change
     }
     return added;
@@ -121,7 +122,7 @@ public class Environment {
    */
   public void removeLifeForm(int row, int col) {
     if (cells[row][col] != null) {
-      System.out.println("removing LifeForm at("+row+","+col+")"); // show that it removes on terminal
+      System.out.println("removing LifeForm at(" + row + "," + col + ")"); // show that it removes on terminal
       cells[row][col].removeLifeForm();
       notifyObservers(row, col);
     }
@@ -133,6 +134,7 @@ public class Environment {
 
   /**
    * Removes a weapon
+   *
    * @param weapon
    * @param row
    * @param col
@@ -155,6 +157,7 @@ public class Environment {
 
   /**
    * Returns weapon in a certain cell
+   *
    * @param row
    * @param col
    * @return
@@ -178,6 +181,7 @@ public class Environment {
 
   /**
    * Calculates the distance between two cells
+   *
    * @param row1
    * @param col1
    * @param row2
@@ -196,6 +200,7 @@ public class Environment {
 
   /**
    * Calculates distance between two lifeforms
+   *
    * @param lifeform1
    * @param lifeform2
    * @return
@@ -205,6 +210,7 @@ public class Environment {
     double yDistance = Math.abs(lifeform1.getRow() - lifeform2.getRow()) * 5;
     return Math.sqrt(xDistance * xDistance + yDistance * yDistance);
   }
+
   public boolean moveIsLegal(LifeForm entity, int row, int col) {
     return addLifeForm(entity, row, col) && row < cells.length && col <= getNumCols();
   }
@@ -223,5 +229,28 @@ public class Environment {
 
   public Cell getCellSelected() {
     return cellSelected;
+  }
+
+
+  public LifeForm findOpponent(LifeForm lf) {
+    int row = lf.getRow();
+    int col = lf.getCol();
+
+    // Check adjacent cells for opponents
+    LifeForm opponent = null;
+    if ((opponent = e.getLifeForm(row - 1, col)) != null) {
+      System.out.println("Opponent found in North cell.");
+    } else if ((opponent = e.getLifeForm(row + 1, col)) != null) {
+      System.out.println("Opponent found in South cell.");
+    } else if ((opponent = e.getLifeForm(row, col - 1)) != null) {
+      System.out.println("Opponent found in West cell.");
+    } else if ((opponent = e.getLifeForm(row, col + 1)) != null) {
+      System.out.println("Opponent found in East cell.");
+    } else {
+      System.out.println("No opponent found.");
+    }
+
+    return opponent;
+
   }
 }

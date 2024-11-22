@@ -74,6 +74,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   @Override
   public void updateCell(int row, int col) {
     updateCellDisplay(row, col);
+    updateCellInfoPanel(row, col);
   }
 
   @Override
