@@ -225,7 +225,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     // render Weapons
     Weapon[] weapons = env.getWeapons(row, col);
     if (weapons.length > 0) {
-      renderWeapons(lifeForm, row, col , lp);
+      renderWeapons(row, col , lp);
     }
 
     // adding the layered pane to the cell button
@@ -264,7 +264,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
 
 
 
-  private void renderWeapons(LifeForm lf, int row, int col, JLayeredPane lp) {
+  private void renderWeapons(int row, int col, JLayeredPane lp) {
     // Retrieve weapons from the cell via Environment
     Weapon[] weapons = env.getWeapons(row, col);
 

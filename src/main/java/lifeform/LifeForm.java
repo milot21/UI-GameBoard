@@ -7,17 +7,17 @@ import weapon.Weapon;
 
 
 /**
- * Keeps track of the dinformation associated with a simple life form.
+ * Keeps track of the information associated with a simple life form.
  * Also provides the functionality related to the life form.
  */
 public abstract class LifeForm {
-  private String myName;
+  private final String myName;
   protected int currentLifePoints;
   protected int attackStrength;
   protected Weapon weapon;
   protected int col = 1;
   protected int row = 1;
-  int speed = 0, up = 1, left = 2, down = 3, right = 4, direction = 0;
+  int speed = 0, direction = 0;
 
   Environment env = Environment.getEnvironment(row, col);
 
@@ -33,9 +33,9 @@ public abstract class LifeForm {
   }
 
   /**
-   * @param name
-   * @param points
-   * @param attack
+   * @param name   of lifeforms
+   * @param points health
+   * @param attack attack power
    */
   public LifeForm(String name, int points, int attack) throws EnvironmentException {
     myName = name;
@@ -61,7 +61,7 @@ public abstract class LifeForm {
   /**
    * update the amount of life points
    *
-   * @param damage
+   * @param damage attack power
    */
   public void takeHit(int damage) {
     if (damage >= currentLifePoints) {
@@ -82,9 +82,9 @@ public abstract class LifeForm {
   /**
    * Allows a LifeForm to attack a different LifeForm.
    *
-   * @param opponent
-   * @param distance
-   * @throws WeaponException
+   * @param opponent lifeforms opponent
+   * @param distance distance between opponent and target
+   * @throws WeaponException exception
    */
   public void attack(LifeForm opponent, int distance) throws WeaponException {
     if (this.getCurrentLifePoints() == 0) {
@@ -108,8 +108,8 @@ public abstract class LifeForm {
   /**
    * Has a LifeForm pick up a weapon if it is not already holding one
    *
-   * @param weapon
-   * @return
+   * @param weapon the weapon were picking up
+   * @return true if we picked up a weapon else false
    */
   public boolean pickUpWeapon(Weapon weapon) {
     if (this.weapon == null) {
@@ -135,13 +135,10 @@ public abstract class LifeForm {
   /**
    * returns true is LifeForm has a weapon, False if not holding weapon
    *
-   * @return
+   * @return checks if weapon is there or not
    */
   public boolean hasWeapon() {
-    if (weapon != null) {
-      return true;
-    }
-    return false;
+    return weapon != null;
   }
 
   public int getCol() {
@@ -155,16 +152,16 @@ public abstract class LifeForm {
   /**
    * Sets a lifeforms location in the environment
    *
-   * @param col
-   * @param row
+   * @param col column location
+   * @param row row location
    */
   public void setLocation(int row, int col) {
     if (row < 0 || col < 0 || row >= env.getNumRows() || col >= env.getNumCols()) {
       System.out.println("Invalid location: (" + row + ", " + col + ")");
       return;
     }
-      this.col = col;
-      this.row = row;
+    this.col = col;
+    this.row = row;
 
   }
 
@@ -237,7 +234,7 @@ public abstract class LifeForm {
     if (added) {
       this.setLocation(newRow, newCol);
       env.notifyObservers(newRow, newCol);
-      env.notifyObservers(currentRow,currentCol);
+      env.notifyObservers(currentRow, currentCol);
       System.out.println("Moved to:(" + newRow + "," + newCol + ")");
     } else {
       System.out.println("Move failed: cell occupied");
