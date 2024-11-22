@@ -51,7 +51,7 @@ public class Environment {
     obs.remove(o);
   }
 
-  private void notifyObservers(int row, int col) {
+  public void notifyObservers(int row, int col) {
     for (EnvironmentObserver o : obs) {
       o.updateCell(row, col);
     }
@@ -104,11 +104,12 @@ public class Environment {
    * @return
    */
   public boolean addLifeForm(LifeForm entity, int row, int col) {
-    if (cells[row][col] == null) {
-      cells[row][col] = new Cell();
+    boolean added = cells[row][col].addLifeForm(entity);
+    if (added) {
+      System.out.println("added LifeForm at ("+row+","+col+")"); //show that it adds on terminal
+      notifyObservers(row, col); // Notify observers of the change
     }
-    notifyObservers(row, col);
-    return cells[row][col].addLifeForm(entity);
+    return added;
   }
 
 
@@ -120,9 +121,10 @@ public class Environment {
    */
   public void removeLifeForm(int row, int col) {
     if (cells[row][col] != null) {
-      cells[row][col] = null;
+      System.out.println("removing LifeForm at("+row+","+col+")"); // show that it removes on terminal
+      cells[row][col].removeLifeForm();
+      notifyObservers(row, col);
     }
-    notifyObservers(row, col);
   }
 
   public boolean addWeapon(Weapon weapon, int row, int col) {

@@ -2,6 +2,7 @@ package environment;
 
 import static org.junit.Assert.*;
 
+import exceptions.EnvironmentException;
 import lifeform.LifeForm;
 
 import lifeform.MockLifeForm;
@@ -73,7 +74,7 @@ public class TestCell {
    * getLifeForm properly responds to this change.
    */
   @Test
-  public void testAddLifeForm() {
+  public void testAddLifeForm() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40);
     LifeForm fred = new MockLifeForm("Fred", 40);
     Cell cell = new Cell();
@@ -88,7 +89,7 @@ public class TestCell {
   }
 
   @Test
-  public void testAddLifeForm2() {
+  public void testAddLifeForm2() throws EnvironmentException {
     LifeForm alice = new MockLifeForm("Alice", 50);
     Cell cell = new Cell();
     cell.addLifeForm(alice);
@@ -96,7 +97,7 @@ public class TestCell {
   }
 
   @Test
-  public void testAddLifeFormIfFull() {
+  public void testAddLifeFormIfFull() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40);
     LifeForm fred = new MockLifeForm("Fred", 40);
     Cell cell = new Cell();
@@ -107,7 +108,7 @@ public class TestCell {
   }
 
   @Test
-  public void testRemoveLifeForm() {
+  public void testRemoveLifeForm() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40);
     Cell cell = new Cell();
     cell.addLifeForm(bob);

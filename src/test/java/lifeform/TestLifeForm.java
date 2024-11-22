@@ -19,7 +19,7 @@ import weapon.Weapon;
 public class TestLifeForm {
 
   @Test
-  public void testStoreValidRowCol() {
+  public void testStoreValidRowCol() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     bob.setLocation(1, 2);
     assertEquals(1, bob.getCol());
@@ -27,14 +27,14 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testRowColInitialized() {
+  public void testRowColInitialized() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     assertEquals(-1, bob.getRow());
     assertEquals(-1, bob.getCol());
   }
 
   @Test
-  public void testSetLocationNegative() {
+  public void testSetLocationNegative() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     bob.setLocation(-1, 2);
     assertEquals(-1, bob.getRow());
@@ -52,7 +52,7 @@ public class TestLifeForm {
    * many life points it has.
    */
   @Test
-  public void testInitialization() {
+  public void testInitialization() throws EnvironmentException {
     LifeForm entity;
     entity = new MockLifeForm("Bob", 40);
     assertEquals("Bob", entity.getName());
@@ -60,7 +60,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testInitialization2() {
+  public void testInitialization2() throws EnvironmentException {
     LifeForm entity1 = new MockLifeForm("Fred", 40);
     LifeForm entity2 = new MockLifeForm("John", 20);
     assertEquals("Fred", entity1.getName());
@@ -70,26 +70,26 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testStoresLifePoints() {
+  public void testStoresLifePoints() throws EnvironmentException {
     LifeForm entity = new MockLifeForm("Steve", 60);
     assertEquals(60, entity.getCurrentLifePoints());
   }
 
   @Test
-  public void testGetName() {
+  public void testGetName() throws EnvironmentException {
     LifeForm entity = new MockLifeForm("Steve", 60);
     assertEquals("Steve", entity.getName());
   }
 
   @Test
-  public void testTakeFirstHit() {
+  public void testTakeFirstHit() throws EnvironmentException {
     LifeForm entity = new MockLifeForm("Steve", 60);
     entity.takeHit(15);
     assertEquals(45, entity.getCurrentLifePoints());
   }
 
   @Test
-  public void testAfterFirstHit() {
+  public void testAfterFirstHit() throws EnvironmentException {
     LifeForm entity = new MockLifeForm("Steve", 60);
     entity.takeHit(20);
     assertEquals(40, entity.getCurrentLifePoints());
@@ -98,7 +98,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testAfterLastHit2() {
+  public void testAfterLastHit2() throws EnvironmentException {
     LifeForm entity = new MockLifeForm("Steve", 60);
     entity.takeHit(40);
     assertEquals(20, entity.getCurrentLifePoints());
@@ -107,20 +107,20 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testAttackStrength() {
+  public void testAttackStrength() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     assertEquals(5, bob.getAttackStrength());
   }
 
   @Test
-  public void testTakeHit() {
+  public void testTakeHit() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     bob.takeHit(15);
     assertEquals(25, bob.getCurrentLifePoints());
   }
 
   @Test
-  public void testAttack() throws WeaponException {
+  public void testAttack() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     LifeForm steve = new MockLifeForm("Steve", 30, 8);
     bob.attack(steve,5);
@@ -128,7 +128,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testDeadCantAttack1() throws WeaponException {
+  public void testDeadCantAttack1() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 0, 5);
     LifeForm steve = new MockLifeForm("Steve", 30, 8);
     bob.attack(steve,10);
@@ -136,14 +136,14 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testPickUpWeapon() {
+  public void testPickUpWeapon() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     PlasmaCannon p = new PlasmaCannon();
     assertEquals(true, bob.pickUpWeapon(p));
   }
 
   @Test
-  public void testCantPickUp2Weapons() {
+  public void testCantPickUp2Weapons() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     PlasmaCannon p = new PlasmaCannon();
     assertEquals(true, bob.pickUpWeapon(p));
@@ -152,7 +152,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testDropWeapon() {
+  public void testDropWeapon() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     PlasmaCannon p = new PlasmaCannon();
     assertEquals(true, bob.pickUpWeapon(p));
@@ -160,7 +160,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testWeaponAmmoInRange() throws WeaponException {
+  public void testWeaponAmmoInRange() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     LifeForm steve = new MockLifeForm("Steve", 60, 2);
     PlasmaCannon p = new PlasmaCannon();
@@ -171,7 +171,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testWeaponAmmoInRange2() throws WeaponException {
+  public void testWeaponAmmoInRange2() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     LifeForm steve = new MockLifeForm("Steve", 60, 2);
     ChainGun c = new ChainGun();
@@ -181,7 +181,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testWeaponAmmoInRange3() throws WeaponException {
+  public void testWeaponAmmoInRange3() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     LifeForm steve = new MockLifeForm("Steve", 60, 2);
     Pistol r = new Pistol();
@@ -191,7 +191,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testMeleeOutOfRange() throws WeaponException {
+  public void testMeleeOutOfRange() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     LifeForm steve = new MockLifeForm("Steve", 60, 2);
     bob.attack(steve, 8);
@@ -199,7 +199,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testDeadCantAttack() throws WeaponException {
+  public void testDeadCantAttack() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 0, 5);
     LifeForm steve = new MockLifeForm("Steve", 60, 2);
     bob.attack(steve, 8);
@@ -207,7 +207,7 @@ public class TestLifeForm {
   }
 
   @Test
-  public void testReload() throws WeaponException {
+  public void testReload() throws WeaponException, EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     PlasmaCannon p = new PlasmaCannon();
     bob.pickUpWeapon(p);

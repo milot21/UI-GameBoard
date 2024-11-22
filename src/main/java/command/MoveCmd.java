@@ -8,6 +8,6 @@ public class MoveCmd implements Command {
     lifeform = l;
   }
   public void execute() {
-    lifeform.move(lifeform);
+    lifeform.move();
   }
 }

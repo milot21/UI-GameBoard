@@ -19,7 +19,7 @@ public abstract class LifeForm {
   protected int row = 1;
   int speed = 0, up = 1, left = 2, down = 3, right = 4, direction = 0;
 
-  Environment environment = Environment.getEnvironment(row, col);
+  Environment env = Environment.getEnvironment(row, col);
 
   /**
    * Create an instance
@@ -129,6 +129,7 @@ public abstract class LifeForm {
     Weapon droppedWeapon = weapon;
     weapon = null;
     return droppedWeapon;
+
   }
 
   /**
@@ -158,10 +159,13 @@ public abstract class LifeForm {
    * @param row
    */
   public void setLocation(int row, int col) {
-    if ((row > -1) && (col > -1)) {
+    if (row < 0 || col < 0 || row >= env.getNumRows() || col >= env.getNumCols()) {
+      System.out.println("Invalid location: (" + row + ", " + col + ")");
+      return;
+    }
       this.col = col;
       this.row = row;
-    }
+
   }
 
   public Weapon getWeapon() {
@@ -188,32 +192,58 @@ public abstract class LifeForm {
     direction = 4;
   }
 
-  public void move(LifeForm entity) {
-    int directionY = this.getRow();
-    int directionX = this.getCol();
+  public void move() {
+    int currentRow = this.getRow();
+    int currentCol = this.getCol();
+    int newRow = currentRow;
+    int newCol = currentCol;
 
-
-    environment.removeLifeForm(row, col);
+    //new position based on direction
     switch (direction) {
-      case 1:
-        directionY -= speed;
+      case 1: // North
+        newRow -= speed; // Move up
         System.out.println("Moving North");
         break;
-      case 2:
-        directionX -= speed;
+      case 2: // West
+        newCol -= speed; // Move left
         System.out.println("Moving West");
         break;
-      case 3:
-        directionY += speed;
+      case 3: // South
+        newRow += speed; // Move down
         System.out.println("Moving South");
         break;
-      case 4:
-        directionX += speed;
+      case 4: // East
+        newCol += speed; // Move right
         System.out.println("Moving East");
-
+        break;
+      default:
+        System.out.println("Invalid direction");
+        return;
     }
-    environment.addLifeForm(entity, directionY, directionX);
-    entity.setLocation(directionY, directionX);
+    newRow = Math.max(0, Math.min(newRow, env.getNumRows() - 1));
+    newCol = Math.max(0, Math.min(newCol, env.getNumCols() - 1));
+
+    //Check if the move is valid within the environment bounds
+    if (newRow == currentRow && newCol == currentCol) {
+      System.out.println("Move failed:out of bounds");
+      return;
+    }
+    //env.notifyObservers(currentRow, currentCol);
+
+    // Attempt to move the LifeForm in the environment
+    env.removeLifeForm(currentRow, currentCol);
+    boolean added = env.addLifeForm(this, newRow, newCol);
+
+    if (added) {
+      this.setLocation(newRow, newCol);
+      env.notifyObservers(newRow, newCol);
+      env.notifyObservers(currentRow,currentCol);
+      System.out.println("Moved to:(" + newRow + "," + newCol + ")");
+    } else {
+      System.out.println("Move failed: cell occupied");
+      // move to original position
+      env.addLifeForm(this, currentRow, currentCol);
+    }
 
   }
 }

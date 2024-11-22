@@ -1,9 +1,9 @@
 package command;
 
+import environment.Cell;
 import environment.Environment;
 import exceptions.EnvironmentException;
 import exceptions.WeaponException;
-import lifeform.Alien;
 import lifeform.LifeForm;
 
 import javax.swing.*;
@@ -146,10 +146,10 @@ public class Remote extends JFrame {
       turnEast = new TurnEastCmd(lf);
       turnSouth = new TurnSouthCmd(lf);
       turnWest = new TurnWestCmd(lf);
-      reload = new ReloadCmd(lf.getWeapon());
-      pickup1 = new PickupWeapon1(lf, env.getCellSelected().getWeapon1());
-      pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2());
-      drop = new DropWeaponCmd(lf);
+      reload = lf.hasWeapon() ? new ReloadCmd(lf.getWeapon()) : null;
+      pickup1 = new PickupWeapon1(lf, env.getCellSelected().getWeapon1(), env);
+      pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2(), env);
+      drop = lf.hasWeapon() ? new DropWeaponCmd(lf) : null;
       move = new MoveCmd(lf);
       attack = new AttackCmd(lf, lf, (int) env.getDistance(lf, lf));
     }

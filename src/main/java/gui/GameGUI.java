@@ -1,4 +1,12 @@
 package gui;
+
+import command.Remote;
+import environment.*;
+import exceptions.*;
+import lifeform.*;
+import recovery.*;
+import weapon.*;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -6,13 +14,6 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
-import command.Remote;
-import environment.*;
-import lifeform.*;
-import recovery.*;
-import weapon.*;
-import exceptions.*;
 
 
 public class GameGUI extends JFrame implements EnvironmentObserver, ActionListener {
@@ -204,9 +205,13 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     }
   }
 
-  private void updateCellDisplay(int row, int col) {
+  public void updateCellDisplay(int row, int col) {
+    System.out.println("updating cell display for ("+row+","+col+")");
     JButton cellButton = cellButtons[row][col];
-    cellButton.removeAll();
+    cellButtons[row][col].setIcon(null);
+    cellButtons[row][col].removeAll();
+    cellButtons[row][col].revalidate();
+    cellButtons[row][col].repaint();
 
     JLayeredPane lp = new JLayeredPane();
     lp.setPreferredSize(new Dimension(50, 50));
@@ -220,7 +225,7 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     // render Weapons
     Weapon[] weapons = env.getWeapons(row, col);
     if (weapons.length > 0) {
-      renderWeapons(weapons, lp);
+      renderWeapons(lifeForm, row, col , lp);
     }
 
     // adding the layered pane to the cell button
@@ -230,6 +235,9 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
   }
 
   private void renderLifeForm(LifeForm lifeForm, JLayeredPane lp) {
+    if (lifeForm.getCurrentLifePoints() <= 0) {
+      return; // Do not render a dead LifeForm
+    }
     JLabel lifeFormLabel = new JLabel(iconFactory.getLifeFormIcon(lifeForm.toString()));
     lifeFormLabel.setBounds(5, 5, 40, 40); // Position the LifeForm icon
     lp.add(lifeFormLabel, Integer.valueOf(1));
@@ -245,16 +253,31 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     JLabel healthBar = createHealthBar(currentHealth, maxHealth);
     healthBar.setBounds(5, 35, 40, 5); // health bar below LifeForm
     lp.add(healthBar, Integer.valueOf(2));
+
+    // If the LifeForm has a weapon, render it
+    if (lifeForm.hasWeapon()) {
+      JLabel weaponLabel = new JLabel(iconFactory.getWeaponIconWithAttachments(lifeForm.getWeapon()));
+      weaponLabel.setBounds(25, 5, 20, 20); // Position weapon icon on the LifeForm
+      lp.add(weaponLabel, Integer.valueOf(3));
+    }
   }
 
 
 
-  private void renderWeapons(Weapon[] weapons, JLayeredPane lp) {
-    for (int i = 0; i < weapons.length; i++) {
-      JLabel weaponLabel = new JLabel(iconFactory.getWeaponIconWithAttachments(weapons[i]));
-      int offsetX = 5 + (i * 25); // Spacing between weapons
-      weaponLabel.setBounds(offsetX, 50, 20, 20); // Position near bottom
-      lp.add(weaponLabel, Integer.valueOf(0));
+  private void renderWeapons(LifeForm lf, int row, int col, JLayeredPane lp) {
+    // Retrieve weapons from the cell via Environment
+    Weapon[] weapons = env.getWeapons(row, col);
+
+    if (weapons.length >= 1) {
+      JLabel weapon1Icon = new JLabel(iconFactory.getWeaponIconWithAttachments(weapons[0]));
+      weapon1Icon.setBounds(5, 50, 20, 20); // Position for Weapon 1
+      lp.add(weapon1Icon, Integer.valueOf(2));
+    }
+
+    if (weapons.length >= 2) {
+      JLabel weapon2Icon = new JLabel(iconFactory.getWeaponIconWithAttachments(weapons[1]));
+      weapon2Icon.setBounds(25, 50, 20, 20); // Position for Weapon 2
+      lp.add(weapon2Icon, Integer.valueOf(2));
     }
   }
 
@@ -282,33 +305,31 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
 
 
   private void updateCellInfoPanel(int row, int col) {
+    env.setCellSelected(row, col);
 
+    // Display cell information
     cellInfo.setText("Cell (" + row + ", " + col + ")\n");
     LifeForm lifeForm = env.getLifeForm(row, col);
 
     if (lifeForm != null) {
       cellInfo.append("LifeForm: " + lifeForm.getName() + "\n");
+      cellInfo.append("Direction: " + lifeForm.getDirection() + "\n");
       cellInfo.append("Life Points: " + lifeForm.getCurrentLifePoints() + "\n");
-      if (lifeForm instanceof Human human) {
-        cellInfo.append("Armor: " + human.getArmorPoints() + "\n");
-      } else if (lifeForm instanceof Alien alien) {
-        cellInfo.append("Max Life Points: " + alien.getMaxLifePoints() + "\n");
+
+      // Display LifeForm weapons
+      if (lifeForm.getWeapon() != null) {
+        cellInfo.append("Equipped Weapon: " + lifeForm.getWeapon().toString() + "\n");
+        cellInfo.append("Ammo: " + lifeForm.getWeapon().getCurrentAmmo() + "/" + lifeForm.getWeapon().getMaxAmmo() + "\n");
+      } else {
+        cellInfo.append("Equipped: None\n");
       }
     } else {
       cellInfo.append("LifeForm: None\n");
     }
 
-    Weapon[] weapons = env.getWeapons(row, col);
-
-    if (weapons.length > 0) {
-      cellInfo.append("Weapons in Cell:\n");
-      for (Weapon weapon : weapons) {
-        cellInfo.append(weapon.toString() + "\n");
-        cellInfo.append("Ammo: " + weapon.getCurrentAmmo() + "/" + weapon.getMaxAmmo() + "\n");
-      }
-    } else {
-      cellInfo.append("Weapons in Cell: None\n");
-    }
+    // Display weapons count in the cell
+    int weaponCount = env.getCellSelected() != null ? env.getCellSelected().getWeaponsCount() : 0;
+    cellInfo.append("Weapons in Cell: " + weaponCount + "\n");
   }
 
   public static void main(String[] args) {

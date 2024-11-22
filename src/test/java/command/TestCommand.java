@@ -1,6 +1,9 @@
 package command;
 
+import environment.Environment;
+import exceptions.EnvironmentException;
 import exceptions.WeaponException;
+import gui.GameGUI;
 import lifeform.LifeForm;
 import lifeform.MockLifeForm;
 import org.junit.Test;
@@ -12,7 +15,7 @@ import static org.junit.Assert.assertEquals;
 public class TestCommand {
 
   @Test
-  public void testReload() throws WeaponException {
+  public void testReload() throws WeaponException, EnvironmentException {
     LifeForm l = new MockLifeForm("Bob",40,2);
     Weapon w = new ChainGun();
     LifeForm l2 = new MockLifeForm("Jim",50,4);
@@ -25,7 +28,7 @@ public class TestCommand {
 
   }
   @Test
-  public void testCommandDropWeapon() {
+  public void testCommandDropWeapon() throws EnvironmentException {
     LifeForm l = new MockLifeForm("Bob",40,2);
     Weapon w = new ChainGun();
     DropWeaponCmd dW = new DropWeaponCmd(l);
@@ -36,10 +39,10 @@ public class TestCommand {
   }
 
   @Test
-  public void testCommandWeapon1() {
+  public void testCommandWeapon1() throws EnvironmentException {
     LifeForm l = new MockLifeForm("Bob",40,2);
     Weapon w = new ChainGun();
-    PickupWeapon1 pW1 =  new PickupWeapon1(l, w);
+    PickupWeapon1 pW1 =  new PickupWeapon1(l, w, Environment.getEnvironment(10,10));
     pW1.execute();
     assertEquals(true, l.hasWeapon());
   }
