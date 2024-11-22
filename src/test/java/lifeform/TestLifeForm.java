@@ -19,6 +19,24 @@ import weapon.Weapon;
 public class TestLifeForm {
 
   @Test
+  public void testDefaultNorth() throws EnvironmentException {
+    LifeForm bob = new MockLifeForm("Bob", 50, 5);
+    assertEquals(1, bob.getDirection());
+  }
+
+  @Test
+  public void testChangeDirection() throws EnvironmentException {
+    LifeForm bob = new MockLifeForm("Bob", 50, 5);
+    assertEquals(1, bob.getDirection());
+    bob.moveDown();
+    assertEquals(3, bob.getDirection());
+    bob.moveLeft();
+    assertEquals(2, bob.getDirection());
+    bob.moveRight();
+    assertEquals(4, bob.getDirection());
+  }
+
+  @Test
   public void testStoreValidRowCol() throws EnvironmentException {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     bob.setLocation(1, 2);

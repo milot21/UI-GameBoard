@@ -12,6 +12,13 @@ import static org.junit.Assert.assertThrows;
 public class TestAlien {
 
   @Test
+  public void testMaxSpeed() throws EnvironmentException, RecoveryRateException {
+    Alien a = new Alien("alien", 40,
+            new RecoveryLinear(5), 2);
+    assertEquals(2, a.speed);
+  }
+
+  @Test
   public void testAlienInitialization() throws RecoveryRateException, EnvironmentException {
     Alien a = new Alien("alien", 40);
     assertEquals("alien", a.getName());
