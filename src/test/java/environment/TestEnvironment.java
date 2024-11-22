@@ -17,6 +17,59 @@ import static org.junit.Assert.*;
 public class TestEnvironment {
 
   @Test
+  public void testMovesNorth() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(10,10);
+    Human bob = new Human("Bob", 50, 0);
+    e.addLifeForm(bob, 3, 1);
+    bob.moveUp();
+    bob.move();
+    assertEquals(0, bob.getRow());
+  }
+
+  @Test
+  public void testMovesSouth() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(10,10);
+    Human bob = new Human("Bob", 50, 0);
+    e.addLifeForm(bob, 1, 1);
+    bob.moveDown();
+    bob.move();
+    assertEquals(4, bob.getRow());
+  }
+
+  @Test
+  public void testMovesWest() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(10,10);
+    Human bob = new Human("Bob", 50, 0);
+    e.addLifeForm(bob, 1, 4);
+    bob.moveLeft();
+    bob.move();
+    assertEquals(0, bob.getCol());
+  }
+
+  @Test
+  public void testMovesEast() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(10,10);
+    Human bob = new Human("Bob", 50, 0);
+    e.addLifeForm(bob, 1, 1);
+    bob.moveRight();
+    bob.move();
+    assertEquals(4, bob.getCol());
+  }
+
+  @Test
+  public void testMovesEdge() throws EnvironmentException {
+    Environment e = Environment.getEnvironment(10,10);
+    Human bob = new Human("Bob", 50, 0);
+    e.addLifeForm(bob, 1, 1);
+    bob.moveUp();
+    bob.move();
+    assertEquals(0, bob.getRow());
+    bob.moveLeft();
+    bob.move();
+    assertEquals(0, bob.getCol());
+  }
+
+  @Test
   public void testInitializeSingletonEnvironment() throws EnvironmentException, RecoveryRateException {
     Environment e = Environment.getEnvironment(100,100);
 

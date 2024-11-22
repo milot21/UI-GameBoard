@@ -8,6 +8,12 @@ import static org.junit.Assert.assertEquals;
 public class TestHuman {
 
   @Test
+  public void testMaxSpeed() throws EnvironmentException {
+    Human bob = new Human("Bob", 50, 0);
+    assertEquals(3, bob.speed);
+  }
+
+  @Test
   public void testHumanInitialization() throws EnvironmentException {
     Human h = new Human("Bob", 40, 0);
     assertEquals("Bob", h.getName());
