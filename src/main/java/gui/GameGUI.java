@@ -251,8 +251,24 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     }
 
     int currentHealth = lifeForm.getCurrentLifePoints();
-    JLabel healthBar = createHealthBar(currentHealth, maxHealth);
-    healthBar.setBounds(5, 35, 40, 5); // health bar below LifeForm
+    JLabel healthBar = createHealthBar(currentHealth, maxHealth, lifeForm.getDirection());
+    switch (lifeForm.getDirection()) {
+      case 1: // North
+        healthBar.setBounds(5, 0, 40, 5); // Above the LifeForm icon
+        break;
+      case 2: // West
+        healthBar.setBounds(0, 5, 5, 40); // To the left of the LifeForm icon
+        break;
+      case 3: // South
+        healthBar.setBounds(5, 45, 40, 5); // Below the LifeForm icon
+        break;
+      case 4: // East
+        healthBar.setBounds(45, 5, 5, 40); // To the right of the LifeForm icon
+        break;
+      default:
+        healthBar.setBounds(5, 35, 40, 5); // Default position (below)
+        break;
+    }
     lp.add(healthBar, Integer.valueOf(2));
 
     // If the LifeForm has a weapon, render it
@@ -282,24 +298,25 @@ public class GameGUI extends JFrame implements EnvironmentObserver, ActionListen
     }
   }
 
-  private JLabel createHealthBar(int currentHealth, int maxHealth) {
-    int width = 30; // width of the bar
+  private JLabel createHealthBar(int currentHealth, int maxHealth, int direction) {
+    int width = 30; // Width of the bar
     int height = 3; // Height of the bar
-    int greenWidth = (int) (width * ((double) currentHealth / maxHealth)); //scaled width for green
-    //
-    //image for the health bar
+    int greenWidth = (int) (width * ((double) currentHealth / maxHealth)); // Scaled width for green
+
+    // Create an image for the health bar
     BufferedImage barImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g = barImage.createGraphics();
 
-    // lost health with red background
+    // Lost health with red background
     g.setColor(Color.RED);
     g.fillRect(0, 0, width, height);
 
-    // remaining health
+    // Remaining health
     g.setColor(Color.GREEN);
     g.fillRect(0, 0, greenWidth, height);
 
     g.dispose();
+
 
     return new JLabel(new ImageIcon(barImage));
   }
