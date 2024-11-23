@@ -174,7 +174,7 @@ public class TestLifeForm {
     LifeForm bob = new MockLifeForm("Bob", 40, 5);
     PlasmaCannon p = new PlasmaCannon();
     assertEquals(true, bob.pickUpWeapon(p));
-    assertEquals(p, bob.dropWeapon());
+    assertEquals(p, bob.dropWeapon(Environment.getEnvironment(10,10)));
   }
 
   @Test

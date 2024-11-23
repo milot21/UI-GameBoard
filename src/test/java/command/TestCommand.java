@@ -75,7 +75,7 @@ public class TestCommand {
   public void testCommandDropWeapon() throws EnvironmentException {
     LifeForm l = new MockLifeForm("Bob",40,2);
     Weapon w = new ChainGun();
-    DropWeaponCmd dW = new DropWeaponCmd(l);
+    DropWeaponCmd dW = new DropWeaponCmd(l, Environment.getEnvironment(10,10));
     l.pickUpWeapon(w);
     assertEquals(true, l.hasWeapon());
     dW.execute();

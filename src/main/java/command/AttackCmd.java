@@ -22,6 +22,7 @@ public class AttackCmd implements Command {
       int distance = (int) env.getDistance(attacker, opponent);
       // Executing the attack
       attacker.attack(opponent, distance);
+      env.notifyObservers(attacker.getRow(),attacker.getCol());
 
       System.out.println("Attacked " + opponent.getName() + "! Remaining health: " + opponent.getCurrentLifePoints());
     } else {

@@ -76,8 +76,6 @@ public class Alien extends LifeForm implements TimerObserver {
   }
 
   protected void recover() {
-    int life = getCurrentLifePoints();
-    int max = getMaxLifePoints();
     int r = recoveryBehavior.calculateRecovery(getCurrentLifePoints(),
             getMaxLifePoints());
     setCurrentLifePoints(r);

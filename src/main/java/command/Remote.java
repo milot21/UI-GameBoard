@@ -155,7 +155,7 @@ public class Remote extends JFrame {
       reload = lf.hasWeapon() ? new ReloadCmd(lf.getWeapon()) : null;
       pickup1 = new PickupWeapon1(lf, env.getCellSelected().getWeapon1(), env);
       pickup2 = new PickupWeapon2(lf, env.getCellSelected().getWeapon2(), env);
-      drop = lf.hasWeapon() ? new DropWeaponCmd(lf) : null;
+      drop = lf.hasWeapon() ? new DropWeaponCmd(lf, env) : null;
       move = new MoveCmd(lf);
       //attack = new AttackCmd(lf, , env);
       LifeForm opponent = lf.findOpponent(lf);

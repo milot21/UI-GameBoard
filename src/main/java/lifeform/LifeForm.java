@@ -106,7 +106,7 @@ public abstract class LifeForm {
       damage = this.getAttackStrength();
     } else if (weapon != null && weapon.getCurrentAmmo() > 0) {
       damage = weapon.fire(distance);
-    } else if (weapon != null && weapon.getCurrentAmmo() == 0 && distance <= 5) {
+    } else if (weapon != null && weapon.getCurrentAmmo() != 0 && distance <= 5) {
       damage = this.getAttackStrength();
     } else {
       System.out.println("Attack failed: Target out of range or no ammo.");
@@ -142,11 +142,26 @@ public abstract class LifeForm {
    *
    * @return weapon it is holding
    */
-  public Weapon dropWeapon() {
-    Weapon droppedWeapon = weapon;
-    weapon = null;
-    return droppedWeapon;
+  public Weapon dropWeapon(Environment env) {
+    if (weapon != null) {
+      Weapon droppedWeapon = weapon;
+      weapon = null;
 
+      // Add the weapon to the current cell
+      int row = getRow();
+      int col = getCol();
+      boolean added = env.addWeapon(droppedWeapon, row, col);
+
+      if (added) {
+        System.out.println("Dropped weapon at cell (" + row + ", " + col + ").");
+      } else {
+        System.out.println("Failed to drop weapon: Cell is full.");
+      }
+
+      return droppedWeapon;
+    }
+    System.out.println("No weapon to drop.");
+    return null;
   }
 
   /**
